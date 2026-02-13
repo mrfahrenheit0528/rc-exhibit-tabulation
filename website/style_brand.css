@@ -1,0 +1,55 @@
+/* Brand Logo */
+.brand-logo {
+    height: 40px;
+    /* Adjust height to fit navbar */
+    width: auto;
+    vertical-align: middle;
+}
+
+/* Footer Styling */
+.footer {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: var(--glass-border);
+    padding: 1rem 0;
+    margin-top: auto;
+    /* Push to bottom if flex container */
+    width: 100%;
+    color: #fff;
+    text-align: center;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.footer-logo {
+    height: 40px;
+    width: auto;
+}
+
+.footer p {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+@media (max-width: 600px) {
+    .footer-content {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .footer p {
+        font-size: 0.8rem;
+    }
+}

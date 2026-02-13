@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Users{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+    <h1>Manage Users</h1>
+    <a href="/admin/dashboard" class="btn" style="background-color: #666;">Back to Dashboard</a>
+</div>
+
+<div class="card">
+    <h3>Create New User</h3>
+    <form method="POST">
+        <input type="hidden" name="add" value="true">
+        <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" name="name" required>
+        </div>
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" name="username" required>
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password" required>
+        </div>
+        <div class="form-group">
+            <label>Role</label>
+            <select name="role" required id="role-select"
+                style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;">
+                <option value="panel">Panel</option>
+                <option value="admin">Admin</option>
+            </select>
+        </div>
+        <div class="form-group" id="program-select-group">
+            <label>Assign to Program (for Panel)</label>
+            <select name="program_id" style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;">
+                <option value="" disabled selected>Select Program</option>
+                {% for program in programs %}
+                <option value="{{ program.id }}">{{ program.code }} - {{ program.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn">Create Account</button>
+    </form>
+</div>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='edit_form.css') }}">
+
+<div class="card">
+    <h3>Existing Users</h3>
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="text-align: left; border-bottom: 2px solid #eee;">
+                <th style="padding: 0.5rem;">Name</th>
+                <th style="padding: 0.5rem;">Username</th>
+                <th style="padding: 0.5rem;">Role</th>
+                <th style="padding: 0.5rem;">Program</th>
+                <th style="padding: 0.5rem;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 0.5rem;">{{ user.name }}</td>
+                <td style="padding: 0.5rem;">{{ user.username }}</td>
+                <td style="padding: 0.5rem;">{{ user.role }}</td>
+                <td style="padding: 0.5rem;">{{ user.program.code if user.program else 'N/A' }}</td>
+                <td style="padding: 0.5rem;">
+                    <button class="btn"
+                        style="background-color: #ffc107; color: #000; padding: 0.25rem 0.5rem; font-size: 0.8rem;"
+                        onclick="const el = document.getElementById('edit-user-{{ user.id }}'); el.style.display = (el.style.display === 'block') ? 'none' : 'block'">Edit</button>
+
+                    <form method="POST" style="display:inline;">
+                        <input type="hidden" name="delete" value="true">
+                        <input type="hidden" name="id" value="{{ user.id }}">
+                        <button type="submit" class="btn"
+                            style="background-color: #dc3545; padding: 0.25rem 0.5rem; font-size: 0.8rem;"
+                            onclick="return confirm('Delete user {{ user.username }}?')">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="5" style="padding: 0;">
+                    <div id="edit-user-{{ user.id }}" class="edit-form">
+                        <h4>Edit User: {{ user.username }}</h4>
+                        <form method="POST">
+                            <input type="hidden" name="edit" value="true">
+                            <input type="hidden" name="id" value="{{ user.id }}">
+                            <div class="form-group">
+                                <label>Name</label>
+                                <input type="text" name="name" value="{{ user.name if user.name else '' }}" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Username</label>
+                                <input type="text" name="username" value="{{ user.username }}" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Password (Leave blank to keep current)</label>
+                                <input type="password" name="password" placeholder="New Password">
+                            </div>
+                            <div class="form-group">
+                                <label>Role</label>
+                                <select name="role" required>
+                                    <option value="panel" {% if user.role=='panel' %}selected{% endif %}>Panel</option>
+                                    <option value="admin" {% if user.role=='admin' %}selected{% endif %}>Admin</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Program (for Panel)</label>
+                                <select name="program_id">
+                                    <option value="">None</option>
+                                    {% for program in programs %}
+                                    <option value="{{ program.id }}" {% if user.program_id==program.id %}selected{%
+                                        endif %}>{{ program.code }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <button type="submit" class="btn">Update User</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" style="padding: 0.5rem; color: #888;">No users found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script src="{{ url_for('static', filename='admin_users.js') }}"></script>
+{% endblock %}

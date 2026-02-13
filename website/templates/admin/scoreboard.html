@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Live Scoreboard{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <div>
+        <h1 style="margin-bottom: 0.5rem;">Live Scoreboard</h1>
+        <div style="font-size: 0.9rem; color: #666;">
+            <span id="refresh-timer">Refreshing in 5s...</span>
+        </div>
+    </div>
+
+    <!-- Filter Dropdown -->
+    <div>
+        <select id="program-filter"
+            style="padding: 0.5rem; border-radius: 8px; border: 1px solid #ddd; font-size: 1rem; outline: none;">
+            <option value="all">All Programs</option>
+            {% for program in programs %}
+            <option value="{{ program.id }}">{{ program.code }}</option>
+            {% endfor %}
+        </select>
+    </div>
+</div>
+
+<div class="card">
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="text-align: left; border-bottom: 2px solid var(--primary-color);">
+                <th style="padding: 1rem; font-size: 1.2rem;">Rank</th>
+                <th style="padding: 1rem; font-size: 1.2rem;">Team</th>
+                <th style="padding: 1rem; font-size: 1.2rem;">Program</th>
+                <th style="padding: 1rem; font-size: 1.2rem;">Total Score</th>
+            </tr>
+        </thead>
+        <tbody id="scoreboard-body">
+            {% for team in team_scores %}
+            <tr class="fade-in-row"
+                style="border-bottom: 1px solid #eee; background-color: {% if loop.index == 1 %}#f3e5f5{% endif %};">
+                <td style="padding: 1rem; font-weight: bold; font-size: 1.2rem; color: var(--primary-color);">{{
+                    loop.index }}</td>
+                <td style="padding: 1rem; font-weight: bold;">{{ team.name }}</td>
+                <td style="padding: 1rem;">{{ team.program }}</td>
+                <td style="padding: 1rem; font-weight: bold; font-size: 1.2rem;">{{ team.total_score }}</td>
+            </tr>
+            {% else %}
+            <tr id="no-scores-row">
+                <td colspan="4" style="padding: 2rem; text-align: center;">No scores calculated yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='admin_scoreboard.css') }}">
+<script src="{{ url_for('static', filename='admin_scoreboard.js') }}"></script>
+{% endblock %}

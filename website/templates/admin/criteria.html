@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Criteria{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+    <h1>Manage Categories & Criteria</h1>
+    <a href="/admin/dashboard" class="btn" style="background-color: #666;">Back to Dashboard</a>
+</div>
+
+<div class="card">
+    <h3>Add Category</h3>
+    <form method="POST">
+        <input type="hidden" name="add_category" value="true">
+        <div class="form-group">
+            <label>Category Name (e.g., Presentation)</label>
+            <input type="text" name="name" required>
+        </div>
+        <button type="submit" class="btn">Add Category</button>
+    </form>
+</div>
+
+<div class="card">
+    <h3>Add Criterion to Category</h3>
+    <form method="POST">
+        <input type="hidden" name="add_criterion" value="true">
+        <div class="form-group">
+            <label>Select Category</label>
+            <select name="category_id" required
+                style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;">
+                <option value="" disabled selected>Select Category</option>
+                {% for category in categories %}
+                <option value="{{ category.id }}">{{ category.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Criterion Name (e.g., Clarity)</label>
+            <input type="text" name="name" required>
+        </div>
+        <div class="form-group">
+            <label>Max Score</label>
+            <input type="number" name="max_score" required min="1" value="10">
+        </div>
+        <button type="submit" class="btn">Add Criterion</button>
+    </form>
+</div>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='edit_form.css') }}">
+
+<div class="card">
+    <h3>Existing Criteria</h3>
+    {% for category in categories %}
+    <div style="margin-bottom: 2rem; border-bottom: 1px solid #ccc; padding-bottom: 1rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h4 style="color: var(--primary-color);">{{ category.name }}</h4>
+            <div>
+                <button class="btn"
+                    style="background-color: #ffc107; color: #000; padding: 0.25rem 0.5rem; font-size: 0.8rem;"
+                    onclick="const el = document.getElementById('edit-cat-{{ category.id }}'); el.style.display = (el.style.display === 'block') ? 'none' : 'block'">Edit</button>
+                <form method="POST" style="display:inline;">
+                    <input type="hidden" name="delete_category" value="true">
+                    <input type="hidden" name="id" value="{{ category.id }}">
+                    <button type="submit" class="btn"
+                        style="background-color: #dc3545; padding: 0.25rem 0.5rem; font-size: 0.8rem;"
+                        onclick="return confirm('Delete category {{ category.name }} and ALL its criteria?')">Delete
+                        Category</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="edit-cat-{{ category.id }}" class="edit-form">
+            <h5>Edit Category</h5>
+            <form method="POST">
+                <input type="hidden" name="edit_category" value="true">
+                <input type="hidden" name="id" value="{{ category.id }}">
+                <div class="form-group">
+                    <label>Category Name</label>
+                    <input type="text" name="name" value="{{ category.name }}" required>
+                </div>
+                <button type="submit" class="btn">Update Category</button>
+            </form>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; margin-top: 0.5rem;">
+            <thead>
+                <tr style="text-align: left; background-color: #f0f0f0;">
+                    <th style="padding: 0.5rem;">Criterion</th>
+                    <th style="padding: 0.5rem;">Max Score</th>
+                    <th style="padding: 0.5rem;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for criterion in category.criteria %}
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 0.5rem;">{{ criterion.name }}</td>
+                    <td style="padding: 0.5rem;">{{ criterion.max_score }}</td>
+                    <td style="padding: 0.5rem;">
+                        <button class="btn"
+                            style="background-color: #ffc107; color: #000; padding: 0.25rem 0.5rem; font-size: 0.8rem;"
+                            onclick="const el = document.getElementById('edit-crit-{{ criterion.id }}'); el.style.display = (el.style.display === 'block') ? 'none' : 'block'">Edit</button>
+
+                        <form method="POST" style="display:inline;">
+                            <input type="hidden" name="delete_criterion" value="true">
+                            <input type="hidden" name="id" value="{{ criterion.id }}">
+                            <button type="submit" class="btn"
+                                style="background-color: #dc3545; padding: 0.25rem 0.5rem; font-size: 0.8rem;"
+                                onclick="return confirm('Delete criterion {{ criterion.name }}?')">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="3" style="padding: 0;">
+                        <div id="edit-crit-{{ criterion.id }}" class="edit-form">
+                            <h5>Edit Criterion</h5>
+                            <form method="POST">
+                                <input type="hidden" name="edit_criterion" value="true">
+                                <input type="hidden" name="id" value="{{ criterion.id }}">
+                                <div class="form-group">
+                                    <label>Criterion Name</label>
+                                    <input type="text" name="name" value="{{ criterion.name }}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Max Score</label>
+                                    <input type="number" name="max_score" value="{{ criterion.max_score }}" required>
+                                </div>
+                                <button type="submit" class="btn">Update Criterion</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="3" style="padding: 0.5rem; color: #888;">No criteria in this category.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p>No categories found.</p>
+    {% endfor %}
+</div>
+{% endblock %}

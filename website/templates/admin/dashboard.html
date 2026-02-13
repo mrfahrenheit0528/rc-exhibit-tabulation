@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div style="text-align: center; margin-bottom: 3rem;">
+    <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Admin Dashboard</h1>
+    <p style="color: rgba(255,255,255,0.8); font-size: 1.1rem;">Welcome back, {{ current_user.name }}</p>
+</div>
+
+<div class="dashboard-grid">
+    <a href="/admin/programs" class="dashboard-card">
+        <i class="fas fa-university"></i>
+        <h3>Manage Programs</h3>
+        <p>Add or edit academic programs</p>
+    </a>
+
+    <a href="/admin/teams" class="dashboard-card">
+        <i class="fas fa-users"></i>
+        <h3>Manage Teams</h3>
+        <p>Register teams and assign programs</p>
+    </a>
+
+    <a href="/admin/criteria" class="dashboard-card">
+        <i class="fas fa-list-check"></i>
+        <h3>Manage Criteria</h3>
+        <p>Set categories and scoring rules</p>
+    </a>
+
+    <a href="/admin/users" class="dashboard-card">
+        <i class="fas fa-user-shield"></i>
+        <h3>Manage Users</h3>
+        <p>Create Panel and Admin accounts</p>
+    </a>
+
+    <a href="/admin/scoreboard" class="dashboard-card" style="border-color: var(--accent-color);">
+        <i class="fas fa-trophy" style="background: none; -webkit-text-fill-color: var(--accent-color);"></i>
+        <h3>Live Scoreboard</h3>
+        <p>View real-time rankings</p>
+    </a>
+    <a href="/admin/connect" class="dashboard-card" style="border-color: #28a745;">
+        <i class="fas fa-qrcode" style="background: none; -webkit-text-fill-color: #28a745;"></i>
+        <h3>Connect Devices</h3>
+        <p>Scan QR execution to connect</p>
+    </a>
+</div>
+{% endblock %}

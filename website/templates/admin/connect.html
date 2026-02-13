@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Connect Devices{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 2rem auto; text-align: center;">
+    <h2 style="margin-bottom: 1.5rem; color: var(--primary-color);">Connect Devices</h2>
+
+    <div
+        style="background: #fff; padding: 1rem; border-radius: 8px; display: inline-block; margin-bottom: 1.5rem; border: 1px solid #ddd;">
+        <img src="data:image/png;base64,{{ qr_code }}" alt="QR Code" style="width: 250px; height: 250px;">
+    </div>
+
+    <p style="margin-bottom: 1rem; font-size: 1.1rem;">Scan this QR code with the panel's device to connect.</p>
+
+    <div style="background: rgba(0,0,0,0.05); padding: 1rem; border-radius: 8px; margin-bottom: 2rem;">
+        <p style="margin: 0; font-family: monospace; font-size: 1.2rem; color: #333;">{{ url }}</p>
+    </div>
+
+    <a href="/admin/dashboard" class="btn">
+        <i class="fas fa-arrow-left"></i> Back to Dashboard
+    </a>
+</div>
+{% endblock %}

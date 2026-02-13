@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}About - JPCS{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+
+<div class="bento-container">
+
+    <!-- Hero / Title -->
+    <div class="bento-card span-4 hero-card">
+        <h5 class="text-uppercase" style="letter-spacing: 2px; opacity: 0.8;">9th Bicol ICT Research Colloquium
+            Tabulation System</h5>
+        <h1 class="display-4 fw-bold mb-3">Precision. Efficiency. Transparency.</h1>
+        <p class="lead" style="max-width: 600px; opacity: 0.9;">
+            Steamlining the evaluation process for academic research presentations and exhibits.
+        </p>
+    </div>
+
+    <!-- Mission -->
+    <div class="bento-card span-2 row-2 mission-card">
+        <span class="badge bg-danger mb-3 align-self-start">THE MISSION</span>
+        <h2 class="bento-title text-gradient">Eliminating Error</h2>
+        <p class="text-muted">
+            Designed to facilitate fair and accurate assessment of research projects. From manuscript screening to
+            oral
+            defense, we ensure every score is accounted for and every ranking is mathematically verified.
+        </p>
+        <div class="d-flex gap-4 mt-auto">
+            <div>
+                <h3 class="fw-bold mb-0">100%</h3>
+                <small class="text-muted">Accuracy</small>
+            </div>
+            <div>
+                <h3 class="fw-bold mb-0">Live</h3>
+                <small class="text-muted">Results</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Group Image -->
+    <div class="bento-card span-2 row-2 image-card">
+        <img src="{{ url_for('static', filename='images/JPCS2024_Group.png') }}" alt="JPCS Team">
+    </div>
+
+    <!-- Feature 1 -->
+    <div class="bento-card span-1 feature-card">
+        <i class="fas fa-clipboard-list bento-icon"></i>
+        <h5 class="bento-title">Multi-Criteria</h5>
+        <p class="small text-muted mb-0">Weighted scoring for exhibits & defense.</p>
+    </div>
+
+    <!-- Feature 2 -->
+    <div class="bento-card span-1 feature-card">
+        <i class="fas fa-chart-line bento-icon"></i>
+        <h5 class="bento-title">Auto-Ranking</h5>
+        <p class="small text-muted mb-0">Instant merit-based calculation.</p>
+    </div>
+
+    <!-- Feature 3 -->
+    <div class="bento-card span-1 feature-card">
+        <i class="fas fa-file-pdf bento-icon"></i>
+        <h5 class="bento-title">Official Reports</h5>
+        <p class="small text-muted mb-0">Generated evaluation sheets & results.</p>
+    </div>
+
+    <!-- Feature 4 / Login CTA -->
+    <div class="bento-card span-1 stats-card" style="cursor: pointer;" onclick="window.location.href='/login'">
+        <i class="fas fa-sign-in-alt mb-3" style="font-size: 2rem;"></i>
+        <h4 class="fw-bold m-0">Login Now</h4>
+        <small style="opacity: 0.8;">Access the Dashboard</small>
+    </div>
+
+    <!-- Credits -->
+    <div class="bento-card span-4 credits-card">
+        <div class="d-flex align-items-center justify-content-between w-100 flex-wrap gap-3">
+            <div class="text-start">
+                <h5 class="mb-0 text-white">Powered by JPCS - CSPC Chapter</h5>
+                <small style="color: #adb5bd;">"Excellence in Technology, Leadership in Action."</small>
+            </div>
+            <div class="text-end">
+                <small style="color: #6c757d;">Lead Developer</small>
+                <div class="fw-bold text-white">Elmo Angelo Hermoso</div>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

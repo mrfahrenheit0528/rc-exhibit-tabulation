@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Score Team: {{ team.name }}{% endblock %}
+
+{% block content %}
+<h1>Scoring: {{ team.name }}</h1>
+<form method="POST">
+    {% for category in categories %}
+    <div class="card">
+        <h3>{{ category.name }}</h3>
+        {% for criterion in category.criteria %}
+        <div class="criterion-row" style="margin-bottom: 2rem;">
+            <div style="margin-bottom: 0.8rem; display: flex; justify-content: space-between; align-items: center;">
+                <label style="font-weight: 600; font-size: 1.1rem; color: var(--primary-dark);">{{ criterion.name
+                    }}</label>
+                <span
+                    style="font-size: 0.9rem; color: #888; background: rgba(255,255,255,0.5); padding: 2px 8px; border-radius: 12px;">Max:
+                    {{ criterion.max_score }}</span>
+            </div>
+
+            <div class="range-container" style="display: flex; align-items: center; gap: 1.5rem;">
+                <input type="range" id="range_{{ criterion.id }}" name="score_{{ criterion.id }}" min="0"
+                    max="{{ criterion.max_score }}" value="{{ existing_scores.get(criterion.id, 0) }}"
+                    class="score-slider"
+                    oninput="document.getElementById('output_{{ criterion.id }}').innerText = this.value">
+
+                <div class="score-display"
+                    style="background: var(--primary-color); color: white; padding: 0.5rem 1rem; border-radius: 8px; min-width: 60px; text-align: center; font-weight: bold; font-size: 1.2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                    <span id="output_{{ criterion.id }}">{{ existing_scores.get(criterion.id, 0) }}</span>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endfor %}
+
+    <div style="text-align: center; margin-bottom: 2rem;">
+        <button type="submit" class="btn" style="padding: 1rem 3rem; font-size: 1.2rem;">Submit Scores</button>
+        <a href="/panel/dashboard" class="btn" style="background-color: #666; margin-left: 1rem;">Cancel</a>
+    </div>
+</form>
+
+<div id="offline-alert" class="alert alert-error" style="display: none;">
+    <i class="fas fa-wifi-slash"></i> You are offline. Scores are saved locally.
+</div>
+<div id="restored-alert" class="alert alert-success" style="display: none;">
+    <i class="fas fa-save"></i> Restored unsaved scores from local storage.
+</div>
+
+<script>
+    const teamId = "{{ team.id }}";
+    const panelId = "{{ current_user.id }}";
+</script>
+<script src="{{ url_for('static', filename='panel_scoring.js') }}"></script>
+{% endblock %}

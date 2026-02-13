@@ -1,0 +1,52 @@
+/* Footer Styling - Aligned Left & Smaller */
+.footer {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: var(--glass-border);
+    padding: 0.8rem 0;
+    /* Reduced padding */
+    margin-top: auto;
+    width: 100%;
+    color: #fff;
+    text-align: left;
+    /* Aligned left */
+}
+
+.footer-content {
+    display: flex;
+    justify-content: flex-start;
+    /* Aligned left */
+    align-items: center;
+    gap: 0.8rem;
+    /* Reduced gap */
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    /* Added padding for left alignment aesthetics */
+}
+
+.footer-logo {
+    height: 30px;
+    /* Smaller logo */
+    width: auto;
+}
+
+.footer p {
+    margin: 0;
+    font-size: 0.8rem;
+    /* Smaller text */
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.8);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 600px) {
+    .footer-content {
+        flex-direction: row;
+        /* Keep row on mobile if possible, or wrap */
+        flex-wrap: wrap;
+        justify-content: center;
+        /* Center on very small screens? or keep left */
+    }
+}
