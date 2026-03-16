@@ -1,0 +1,3419 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+.gitignore
+main.py
+README.md
+requirements.txt
+seed.py
+website/__init__.py
+website/admin.py
+website/auth.py
+website/config.py
+website/models.py
+website/panel.py
+website/script_append.js
+website/static/admin_scoreboard.css
+website/static/admin_scoreboard.js
+website/static/admin_teams.js
+website/static/admin_users.js
+website/static/edit_form.css
+website/static/home.css
+website/static/images/background.png
+website/static/images/header.png
+website/static/images/JPCS LOGO VARIANT 1.png
+website/static/images/JPCS OLD.png
+website/static/images/JPCS2024_Group.png
+website/static/images/JPTABS.png
+website/static/images/RC logo.png
+website/static/panel_dashboard.css
+website/static/panel_dashboard.js
+website/static/panel_scoring.js
+website/static/script.js
+website/static/style.css
+website/style_append.css
+website/style_brand.css
+website/style_footer_refine.css
+website/style_refine_2.css
+website/style_refine.css
+website/templates/admin/connect.html
+website/templates/admin/criteria.html
+website/templates/admin/dashboard.html
+website/templates/admin/programs.html
+website/templates/admin/scoreboard.html
+website/templates/admin/teams.html
+website/templates/admin/users.html
+website/templates/base.html
+website/templates/home.html
+website/templates/login.html
+website/templates/panel/dashboard.html
+website/templates/panel/scoring_sheet.html
+website/views.py
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="README.md">
+# Research Colloquium Tabulation System
+
+A specialized web-based tabulation system designed for the 9th Bicol ICT Research Colloquium. This system streamlines the evaluation process for academic research presentations and exhibits, replacing manual scoring with a digital, real-time solution.
+
+## Key Features
+
+### 1. Advanced Evaluation System
+*   **Role-Based Access Control (RBAC)**: Secure pages for Administrators and Panelists.
+*   **Dynamic Criteria**: Customizable scoring criteria with fixed points.
+*   **Context-Aware Panel Interface**: Panelists only see and score teams assigned to their specific program/category.
+*   **Offline Scoring Support**: Automatically saves scores locally if the internet connection is lost and syncs when restored.
+
+### 2. Real-Time Analytics
+*   **Live Scoreboard**: Automatically calculates and ranks teams in real-time.
+*   **Program Filtering**: Instantly filter scoreboard results by specific academic programs (BSCS, BSIT, etc.).
+*   **Auto-Refresh**: Scoreboard updates every 3 seconds without requiring page reloads (AJAX).
+
+### 3. Administrative Tools
+*   **Dashboard**: Centralized hub for managing Programs, Teams, Categories, Criteria, and Users.
+*   **PDF Reports**: One-click generation of official "Final Results" documents with custom headers and signatory lines.
+*   **Device Connectivity**: Built-in QR Code generator to easily connect mobile devices or tablets on the local network.
+*   **Seed Data Script**: Quickly populate the database with test data for training or demos.
+
+### 4. Modern User Interface
+*   **Glassmorphism Design**: Modern, clean aesthetic with translucent cards and gradients.
+*   **Responsive Layout**: Fully functional on desktops, tablets, and mobile phones.
+*   **Toast Notifications**: Non-intrusive alerts for system actions (success/error messages).
+
+## Technology Stack
+
+*   **Backend**: Python, Flask, SQLAlchemy (SQLite)
+*   **Frontend**: HTML5, CSS3, JavaScript (Vanilla)
+*   **PDF Generation**: FPDF
+*   **Utilities**: Qrcode, Werkzeug Security
+
+## Installation and Setup
+
+1.  **Clone the Repository**
+    ```bash
+    git clone https://github.com/mrfahrenheit0528/rc-exhibit-tabulation.git
+    cd rc-exhibit-tabulation
+    ```
+
+2.  **Create a Virtual Environment**
+    ```bash
+    python -m venv venv
+    ```
+
+3.  **Activate Virtual Environment**
+    *   Windows: `venv\Scripts\activate`
+    *   Mac/Linux: `source venv/bin/activate`
+
+4.  **Install Dependencies**
+    ```bash
+    pip install -r requirements.txt
+    ```
+
+5.  **Initialize Database**
+    The system uses a local SQLite database. You can populate it with sample data using the seed script:
+    ```bash
+    python seed.py
+    ```
+    *This creates Admin (`admin`/`admin123`) and Panel accounts (`panel_bscs_1`/`panel123`, etc.).*
+
+6.  **Run the Application**
+    ```bash
+    python main.py
+    ```
+    The application will start at `http://127.0.0.1:5000`.
+
+## Usage Guide
+
+### For Administrators
+*   **Login**: Use the admin credentials.
+*   **Connect Devices**: Go to the Dashboard and click "Connect Devices" to scan the QR code with mobile tablets.
+*   **Manage Data**: Add/Edit Programs, Teams, and Criteria as needed.
+*   **Monitor**: Use the "Live Scoreboard" to view rankings in real-time.
+*   **Export**: Generate PDF reports for final documentation.
+
+### For Panelists
+*   **Login**: Use the assigned panel credentials.
+*   **Score**: Navigate to the scoring page using the side panel or dashboard.
+*   **Evaluate**: Use the sliders to rate each team. Scores save automatically.
+*   **Submit**: Click "Submit" to finalize scores for a team.
+
+## Folder Structure
+
+*   `main.py`: Application entry point.
+*   `website/`: Core application package.
+    *   `__init__.py`: App factory and configuration.
+    *   `models.py`: Database schema.
+    *   `admin.py`: Administrator routes and logic.
+    *   `panel.py`: Panelist routes and logic.
+    *   `templates/`: HTML templates (organized by role).
+    *   `static/`: CSS, JavaScript, and Images.
+*   `instance/`: Contains the `database.db` file.
+
+## Credits
+
+Developed for the Junior Philippine Computer Society (JPCS) - Camarines Sur Polytechnic Colleges Chapter.
+</file>
+
+<file path="requirements.txt">
+blinker==1.9.0
+click==8.3.1
+colorama==0.4.6
+Flask==3.1.2
+Flask-Login==0.6.3
+Flask-SQLAlchemy==3.1.1
+fpdf==1.7.2
+greenlet==3.3.1
+itsdangerous==2.2.0
+Jinja2==3.1.6
+MarkupSafe==3.0.3
+pillow==12.1.1
+qrcode==8.2
+SQLAlchemy==2.0.46
+typing_extensions==4.15.0
+Werkzeug==3.1.5
+</file>
+
+<file path="seed.py">
+from website import create_app
+from website.models import db, User, Program, Team, Category, Criterion, Score
+from werkzeug.security import generate_password_hash
+import random
+
+app = create_app()
+
+def seed_data():
+    with app.app_context():
+        print("Seeding extended data...")
+
+        # 1. Programs (4 Programs)
+        programs_data = [
+            {"code": "BSCS", "name": "Bachelor of Science in Computer Science"},
+            {"code": "BSIT", "name": "Bachelor of Science in Information Technology"},
+            {"code": "BLIS", "name": "Bachelor of Library and Information Science"},
+            {"code": "BSCpE", "name": "Bachelor of Science in Computer Engineering"},
+        ]
+        
+        created_programs = []
+        for p_data in programs_data:
+            p = Program.query.filter_by(code=p_data["code"]).first()
+            if not p:
+                p = Program(code=p_data["code"], name=p_data["name"])
+                db.session.add(p)
+                print(f"Added Program: {p_data['code']}")
+            created_programs.append(p)
+        db.session.commit()
+        
+        # Refresh programs from DB to get IDs
+        created_programs = Program.query.all()
+
+        # 2. Categories (5 Categories)
+        categories_data = [
+            {
+                "name": "Exhibit", 
+                "criteria": [
+                    {"name": "Visual Appeal", "max_score": 10},
+                    {"name": "Interactivity", "max_score": 10}
+                ]
+            },
+            {
+                "name": "Oral Defense", 
+                "criteria": [
+                    {"name": "Mastery", "max_score": 20},
+                    {"name": "Delivery", "max_score": 10}
+                ]
+            },
+            {
+                "name": "Documentation", 
+                "criteria": [
+                    {"name": "Completeness", "max_score": 15},
+                    {"name": "Formatting", "max_score": 10}
+                ]
+            },
+            {
+                "name": "System Quality", 
+                "criteria": [
+                    {"name": "Functionality", "max_score": 20},
+                    {"name": "Reliability", "max_score": 15}
+                ]
+            },
+            {
+                "name": "Innovation", 
+                "criteria": [
+                    {"name": "Novelty", "max_score": 15},
+                    {"name": "Impact", "max_score": 15}
+                ]
+            }
+        ]
+        
+        for cat_data in categories_data:
+            cat = Category.query.filter_by(name=cat_data["name"]).first()
+            if not cat:
+                cat = Category(name=cat_data["name"])
+                db.session.add(cat)
+                db.session.commit() # Commit to get ID
+                
+                for c_data in cat_data["criteria"]:
+                    if not Criterion.query.filter_by(name=c_data["name"], category_id=cat.id).first():
+                        c = Criterion(name=c_data["name"], max_score=c_data["max_score"], category_id=cat.id)
+                        db.session.add(c)
+                print(f"Added Category: {cat_data['name']}")
+        db.session.commit()
+
+        # 3. Teams (10 Teams)
+        team_names = [
+            "Tech Innovators", "Code Wizards", "Info Seekers", "AI Pioneers",
+            "Logic Masters", "Cyber Sentinels", "Data Miners", "Cloud Walkers",
+            "Pixel Artists", "Network Ninjas"
+        ]
+        
+        for i, name in enumerate(team_names):
+            if not Team.query.filter_by(name=name).first():
+                # Correctly assigning to created_programs using valid indices
+                # 4 programs, index 0-3. i % 4 will cycle 0,1,2,3.
+                prog = created_programs[i % len(created_programs)]
+                t = Team(name=name, program_id=prog.id)
+                db.session.add(t)
+                print(f"Added Team: {name} ({prog.code})")
+        db.session.commit()
+
+        # 4. Users (Admin + 3 Panels per Program)
+        # Admin
+        if not User.query.filter_by(username="admin").first():
+            admin = User(
+                username="admin",
+                password=generate_password_hash("admin123", method='pbkdf2:sha256'),
+                name="System Administrator",
+                role="admin"
+            )
+            db.session.add(admin)
+            print("Added User: admin")
+            
+        # Panels (3 per program * 4 programs = 12 panels)
+        # Naming convention: panel_{program}_{1-3}
+        for prog in created_programs:
+            for i in range(1, 4):
+                username = f"panel_{prog.code.lower()}_{i}"
+                if not User.query.filter_by(username=username).first():
+                    panel = User(
+                        username=username,
+                        password=generate_password_hash("panel123", method='pbkdf2:sha256'),
+                        name=f"Panel {i} - {prog.code}",
+                        role="panel",
+                        program_id=prog.id
+                    )
+                    db.session.add(panel)
+                    print(f"Added User: {username}")
+                
+        db.session.commit()
+        print("Extended seeding complete!")
+
+if __name__ == "__main__":
+    seed_data()
+</file>
+
+<file path="website/__init__.py">
+from flask import Flask
+from flask_sqlalchemy import SQLAlchemy
+from os import path
+from flask_login import LoginManager
+from .config import Config
+
+db = SQLAlchemy()
+DB_NAME = "database.db"
+
+def create_app():
+    app = Flask(__name__)
+    app.config.from_object(Config)
+    
+    db.init_app(app)
+    
+    from .views import views
+    from .auth import auth
+    from .admin import admin
+    from .panel import panel
+    
+    app.register_blueprint(views, url_prefix='/')
+    app.register_blueprint(auth, url_prefix='/')
+    app.register_blueprint(admin, url_prefix='/')
+    app.register_blueprint(panel, url_prefix='/')
+    
+    from .models import User
+    
+    create_database(app)
+    
+    login_manager = LoginManager()
+    login_manager.login_view = 'auth.login'
+    login_manager.init_app(app)
+    
+    @login_manager.user_loader
+    def load_user(id):
+        return User.query.get(int(id))
+        
+    return app
+
+def create_database(app):
+    if not path.exists('instance/' + DB_NAME):
+        with app.app_context():
+            db.create_all()
+            print('Created Database!')
+            
+    # Seed Admin User if not exists
+    with app.app_context():
+        from .models import User
+        from werkzeug.security import generate_password_hash
+        
+        if not User.query.filter_by(role='admin').first():
+            print('Seeding Admin User...')
+            admin_user = User(
+                username='admin', 
+                password=generate_password_hash('admin123', method='pbkdf2:sha256'),
+                name='Administrator',
+                role='admin'
+            )
+            db.session.add(admin_user)
+            db.session.commit()
+            print('Admin User seeded: admin / admin123')
+</file>
+
+<file path="website/admin.py">
+from flask import Blueprint, render_template, request, flash, redirect, url_for
+from flask_login import login_required, current_user
+from functools import wraps
+from .models import Program, db
+
+admin = Blueprint('admin', __name__)
+
+def admin_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if not current_user.is_authenticated or current_user.role != 'admin':
+            flash('You do not have permission to access this page.', category='error')
+            return redirect(url_for('auth.login'))
+        return f(*args, **kwargs)
+    return decorated_function
+
+@admin.route('/admin/dashboard')
+@login_required
+@admin_required
+def dashboard():
+    return render_template("admin/dashboard.html")
+
+@admin.route('/admin/programs', methods=['GET', 'POST'])
+@login_required
+@admin_required
+def manage_programs():
+    if request.method == 'POST':
+        if 'add' in request.form:
+            code = request.form.get('code')
+            name = request.form.get('name')
+            if not code or not name:
+                flash('Code and Name are required.', category='error')
+            elif Program.query.filter_by(code=code).first():
+                flash('Program code already exists.', category='error')
+            else:
+                new_program = Program(code=code, name=name)
+                db.session.add(new_program)
+                db.session.commit()
+                flash('Program added!', category='success')
+        elif 'edit' in request.form:
+            id = request.form.get('id')
+            program = Program.query.get(id)
+            if program:
+                program.code = request.form.get('code')
+                program.name = request.form.get('name')
+                db.session.commit()
+                flash('Program updated!', category='success')
+        elif 'delete' in request.form:
+            id = request.form.get('id')
+            program = Program.query.get(id)
+            if program:
+                db.session.delete(program)
+                db.session.commit()
+                flash('Program deleted!', category='success')
+                
+    programs = Program.query.all()
+    programs = Program.query.all()
+    return render_template("admin/programs.html", programs=programs)
+
+@admin.route('/admin/teams', methods=['GET', 'POST'])
+@login_required
+@admin_required
+def manage_teams():
+    from .models import Team
+    if request.method == 'POST':
+        if 'add' in request.form:
+            name = request.form.get('name')
+            program_id = request.form.get('program_id')
+            if not name or not program_id:
+                flash('Name and Program are required.', category='error')
+            else:
+                new_team = Team(name=name, program_id=program_id)
+                db.session.add(new_team)
+                db.session.commit()
+                flash('Team added!', category='success')
+        elif 'edit' in request.form:
+            id = request.form.get('id')
+            team = Team.query.get(id)
+            if team:
+                team.name = request.form.get('name')
+                team.program_id = request.form.get('program_id')
+                db.session.commit()
+                flash('Team updated!', category='success')
+        elif 'delete' in request.form:
+            id = request.form.get('id')
+            team = Team.query.get(id)
+            if team:
+                db.session.delete(team)
+                db.session.commit()
+                flash('Team deleted!', category='success')
+                
+    # Filter Logic
+    program_id = request.args.get('program_id')
+    if program_id and program_id != 'all':
+        teams = Team.query.filter_by(program_id=program_id).all()
+    else:
+        teams = Team.query.all()
+        
+    programs = Program.query.order_by(Program.code).all()
+    
+    # Convert programs to JSON-serializable format
+    programs_data = [{'id': p.id, 'code': p.code, 'name': p.name} for p in programs]
+    
+    return render_template("admin/teams.html", teams=teams, programs=programs, programs_data=programs_data, current_filter=program_id)
+
+@admin.route('/admin/api/teams')
+@login_required
+@admin_required
+def api_teams():
+    from flask import jsonify
+    from .models import Team
+    
+    program_id = request.args.get('program_id')
+    
+    if program_id and program_id != 'all':
+        teams = Team.query.filter_by(program_id=program_id).all()
+    else:
+        teams = Team.query.all()
+    
+    teams_data = []
+    for team in teams:
+        teams_data.append({
+            'id': team.id,
+            'name': team.name,
+            'program_id': team.program_id,
+            'program_code': team.program.code
+        })
+    
+    return jsonify(teams_data)
+
+
+@admin.route('/admin/criteria', methods=['GET', 'POST'])
+@login_required
+@admin_required
+def manage_criteria():
+    from .models import Category, Criterion
+    if request.method == 'POST':
+        if 'add_category' in request.form:
+            name = request.form.get('name')
+            if name:
+                new_category = Category(name=name)
+                db.session.add(new_category)
+                db.session.commit()
+                flash('Category added!', category='success')
+        elif 'edit_category' in request.form:
+            id = request.form.get('id')
+            category = Category.query.get(id)
+            if category:
+                category.name = request.form.get('name')
+                db.session.commit()
+                flash('Category updated!', category='success')
+        elif 'add_criterion' in request.form:
+            name = request.form.get('name')
+            max_score = request.form.get('max_score')
+            category_id = request.form.get('category_id')
+            if name and max_score and category_id:
+                new_criterion = Criterion(name=name, max_score=int(max_score), category_id=category_id)
+                db.session.add(new_criterion)
+                db.session.commit()
+                flash('Criterion added!', category='success')
+        elif 'edit_criterion' in request.form:
+            id = request.form.get('id')
+            criterion = Criterion.query.get(id)
+            if criterion:
+                criterion.name = request.form.get('name')
+                criterion.max_score = int(request.form.get('max_score'))
+                db.session.commit()
+                flash('Criterion updated!', category='success')
+        elif 'delete_category' in request.form:
+            id = request.form.get('id')
+            category = Category.query.get(id)
+            if category:
+                for c in category.criteria:
+                    db.session.delete(c)
+                db.session.delete(category)
+                db.session.commit()
+                flash('Category deleted!', category='success')
+        elif 'delete_criterion' in request.form:
+            id = request.form.get('id')
+            criterion = Criterion.query.get(id)
+            if criterion:
+                db.session.delete(criterion)
+                db.session.commit()
+                flash('Criterion deleted!', category='success')
+
+    categories = Category.query.all()
+    categories = Category.query.all()
+    return render_template("admin/criteria.html", categories=categories)
+
+@admin.route('/admin/users', methods=['GET', 'POST'])
+@login_required
+@admin_required
+def manage_users():
+    from .models import User, Program
+    from werkzeug.security import generate_password_hash
+    
+    if request.method == 'POST':
+        if 'add' in request.form:
+            username = request.form.get('username')
+            password = request.form.get('password')
+            program_id = request.form.get('program_id') # Can be None for admin
+            name = request.form.get('name')
+            role = request.form.get('role')
+            
+            if not username or not password or not role or not name:
+                flash('Username, Password, Name and Role are required.', category='error')
+            elif User.query.filter_by(username=username).first():
+                flash('Username already exists.', category='error')
+            else:
+                new_user = User(
+                    username=username,
+                    password=generate_password_hash(password, method='pbkdf2:sha256'),
+                    name=name,
+                    role=role,
+                    program_id=program_id if role == 'panel' else None
+                )
+                db.session.add(new_user)
+                db.session.commit()
+                flash('User added!', category='success')
+        elif 'edit' in request.form:
+            id = request.form.get('id')
+            user = User.query.get(id)
+            if user:
+                user.username = request.form.get('username')
+                user.name = request.form.get('name')
+                user.role = request.form.get('role')
+                user.program_id = request.form.get('program_id') if user.role == 'panel' else None
+                
+                # Update password only if provided
+                new_pass = request.form.get('password')
+                if new_pass:
+                     user.password = generate_password_hash(new_pass, method='pbkdf2:sha256')
+                     
+                db.session.commit()
+                flash('User updated!', category='success')
+        elif 'delete' in request.form:
+            id = request.form.get('id')
+            user = User.query.get(id)
+            if user:
+                if user.username == 'admin': # Prevent deleting default admin
+                    flash('Cannot delete default admin account.', category='error')
+                else:
+                    db.session.delete(user)
+                    db.session.commit()
+                    flash('User deleted!', category='success')
+                    
+    users = User.query.all()
+    programs = Program.query.all()
+    users = User.query.all()
+    programs = Program.query.all()
+    return render_template("admin/users.html", users=users, programs=programs)
+
+@admin.route('/admin/scoreboard')
+@login_required
+@admin_required
+def scoreboard():
+    from .models import Team, Score, Program
+    teams = Team.query.all()
+    programs = Program.query.order_by(Program.code).all()
+    team_scores = []
+    
+    for team in teams:
+        total = 0
+        scores = Score.query.filter_by(team_id=team.id).all()
+        for s in scores:
+            total += s.score_value
+        team_scores.append({
+            'name': team.name,
+            'program': team.program.code,
+            'total_score': total
+        })
+    
+    # Sort by total score descending
+    team_scores.sort(key=lambda x: x['total_score'], reverse=True)
+    
+    return render_template("admin/scoreboard.html", team_scores=team_scores, programs=programs)
+
+@admin.route('/admin/api/scoreboard')
+@login_required
+@admin_required
+def api_scoreboard():
+    from flask import jsonify
+    from .models import Team, Score
+    
+    program_id = request.args.get('program_id')
+    
+    if program_id and program_id != 'all':
+        teams = Team.query.filter_by(program_id=program_id).all()
+    else:
+        teams = Team.query.all()
+
+    team_scores = []
+    
+    for team in teams:
+        total = 0
+        scores = Score.query.filter_by(team_id=team.id).all()
+        for s in scores:
+            total += s.score_value
+        team_scores.append({
+            'name': team.name,
+            'program': team.program.code,
+            'total_score': total
+        })
+    
+    # Sort by total score descending
+    team_scores.sort(key=lambda x: x['total_score'], reverse=True)
+    
+    # Add rank
+    for i, team in enumerate(team_scores):
+        team['rank'] = i + 1
+        
+    return jsonify(team_scores)
+
+def get_local_ip():
+    import socket
+    try:
+        # Create a dummy socket to connect to an external IP (doesn't actually connect) to get the local IP used for routing
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.connect(("8.8.8.8", 80))
+        local_ip = s.getsockname()[0]
+        s.close()
+        return local_ip
+    except Exception:
+        return "127.0.0.1"
+
+@admin.route('/admin/connect')
+@login_required
+@admin_required
+def connect_devices():
+    import qrcode
+    import io
+    import base64
+    
+    # Check if qrcode is actually importable
+    try:
+        import qrcode
+    except ImportError:
+        flash("Server restart required to load new dependencies.", "error")
+        return redirect(url_for('admin.dashboard'))
+    
+    # Determine the URL for the QR code
+    # If running locally (localhost), use the LAN IP so other devices can connect
+    if 'localhost' in request.host or '127.0.0.1' in request.host:
+        local_ip = get_local_ip()
+        url = f"http://{local_ip}:5000"
+    else:
+        # If running on cloud (e.g. pythonanywhere) or accessed via IP, use the current host URL
+        # request.url_root gives 'http://domain.com/'
+        url = request.url_root.rstrip('/')
+    
+    # Generate QR Code
+    qr = qrcode.QRCode(
+        version=1,
+        error_correction=qrcode.constants.ERROR_CORRECT_L,
+        box_size=10,
+        border=4,
+    )
+    qr.add_data(url)
+    qr.make(fit=True)
+    
+    img = qr.make_image(fill_color="black", back_color="white")
+    
+    # Convert to base64 for embedding
+    buffered = io.BytesIO()
+    img.save(buffered, format="PNG")
+    img_str = base64.b64encode(buffered.getvalue()).decode()
+    
+    return render_template("admin/connect.html", qr_code=img_str, url=url)
+
+@admin.route('/admin/program/<int:program_id>/pdf')
+@login_required
+@admin_required
+def generate_pdf(program_id):
+    import os
+    from flask import make_response, current_app
+    from .models import Team, Category, Score, User
+    
+    # Check if fpdf is actually importable
+    try:
+        from fpdf import FPDF
+    except ImportError:
+        flash("Server restart required to load PDF dependencies.", "error")
+        return redirect(url_for('admin.dashboard'))
+    
+    program = Program.query.get_or_404(program_id)
+    teams = Team.query.filter_by(program_id=program.id).all()
+    categories = Category.query.all()
+    
+    # Calculate scores
+    rankings = []
+    for team in teams:
+        team_data = {
+            'name': team.name,
+            'category_scores': {},
+            'total_score': 0
+        }
+        
+        scores = Score.query.filter_by(team_id=team.id).all()
+        for score in scores:
+             # Find which category this score belongs to via Criterion
+             # Optimization: This N+1 query is bad, but for small datasets ok.
+             # Better: Join query. For now, keep it simple.
+             cat_id = score.criterion.category_id
+             team_data['category_scores'][cat_id] = team_data['category_scores'].get(cat_id, 0) + score.score_value
+             team_data['total_score'] += score.score_value
+        
+        rankings.append(team_data)
+        
+    # Sort by total score
+    rankings.sort(key=lambda x: x['total_score'], reverse=True)
+    
+    # PDF Generation
+    class PDF(FPDF):
+        def header(self):
+            # --- CUSTOM HEADER DESIGN ---
+            
+            # 1. Background Image (header.png)
+            header_bg = os.path.join(current_app.root_path, 'static', 'images', 'header.png')
+            
+            if os.path.exists(header_bg):
+                # Use the PNG as background (Full width 297mm)
+                self.image(header_bg, x=0, y=0, w=297, h=38)
+            else:
+                # Fallback to Orange Color if image missing
+                self.set_fill_color(227, 82, 5)
+                self.rect(0, 0, 297, 35, 'F')
+
+            # 2. Logo (JPCS OLD.png)
+            logo_path = os.path.join(current_app.root_path, 'static', 'images', 'JPCS OLD.png')
+            if os.path.exists(logo_path):
+                self.image(logo_path, x=12, y=4, w=25)
+
+            # 3. Header Text (White, Times New Roman, Smaller & Higher)
+            self.set_text_color(255, 255, 255)
+            
+            # College Name
+            self.set_xy(40, 4) # Higher Y
+            self.set_font('Times', '', 10) 
+            self.cell(0, 5, "Camarines Sur Polytechnic Colleges", 0, 2, 'L')
+            
+            # Department Name
+            self.set_xy(40, 9) 
+            self.cell(0, 5, "College of Computer Studies", 0, 2, 'L')
+            
+            # Org Name (Bold & Larger)
+            self.set_xy(40, 14) 
+            self.set_font('Times', 'B', 13) 
+            self.cell(0, 6, "Junior Philippine Computer Society", 0, 2, 'L')
+            
+            # Chapter Name
+            self.set_xy(40, 20) 
+            self.set_font('Times', 'B', 10) 
+            self.cell(0, 5, "CSPC Chapter", 0, 2, 'L')
+
+            # --- DOCUMENT TITLE (Below the orange bar) ---
+            self.set_y(40) # Ensure enough space below header image
+            self.set_text_color(0, 0, 0) # Reset to Black
+            self.set_font('Times', 'B', 16) # Changed to Times
+            self.cell(0, 10, f"{program.code} - {program.name}", 0, 1, 'C')
+            
+            self.set_font('Times', 'I', 11) # Changed to Times Italic
+            self.cell(0, 5, 'Official Final Results', 0, 1, 'C')
+            self.ln(5)
+            
+        def footer(self):
+            self.set_y(-15)
+            self.set_font('Arial', 'I', 8)
+            self.cell(0, 10, f'Page {self.page_no()}', 0, 0, 'C')
+            
+    pdf = PDF(orientation='L', format='A4')
+    pdf.add_page()
+    
+    # Table Header
+    pdf.set_font('Arial', 'B', 10)
+    pdf.set_fill_color(200, 200, 200)
+    
+    col_width_rank = 15
+    col_width_name = 60
+    col_width_total = 25
+    
+    # Dynamic columns for categories
+    num_cats = len(categories)
+    available_width = pdf.w - 20 - col_width_rank - col_width_name - col_width_total # 20 margin
+    col_width_cat = available_width / num_cats if num_cats > 0 else 0
+    
+    pdf.cell(col_width_rank, 10, "Rank", 1, 0, 'C', True)
+    pdf.cell(col_width_name, 10, "Team Name", 1, 0, 'C', True)
+    for cat in categories:
+        pdf.cell(col_width_cat, 10, cat.name, 1, 0, 'C', True)
+    pdf.cell(col_width_total, 10, "Total", 1, 1, 'C', True)
+    
+    # Table Body
+    pdf.set_font('Arial', '', 10)
+    for i, rank in enumerate(rankings):
+        pdf.cell(col_width_rank, 10, str(i + 1), 1, 0, 'C')
+        pdf.cell(col_width_name, 10, rank['name'], 1, 0, 'L')
+        for cat in categories:
+            val = rank['category_scores'].get(cat.id, 0)
+            pdf.cell(col_width_cat, 10, str(val), 1, 0, 'C')
+        pdf.cell(col_width_total, 10, str(rank['total_score']), 1, 1, 'C')
+        
+    # Signatories
+    pdf.ln(20)
+    pdf.set_font('Arial', 'B', 12)
+    pdf.cell(0, 10, "Certified Correct:", 0, 1, 'L')
+    pdf.ln(10)
+    
+    # Panelists
+    panelists = User.query.filter_by(role='panel', program_id=program.id).all()
+    
+    # Grid layout for signatures
+    y_start = pdf.get_y()
+    x_start = 10
+    sig_width = 60
+    margin = 10
+    
+    for i, panel in enumerate(panelists):
+        x = x_start + (i % 4) * (sig_width + margin)
+        y = y_start + (i // 4) * 40
+        
+        pdf.set_xy(x, y)
+        pdf.cell(sig_width, 10, "____________________", 0, 2, 'C')
+        pdf.cell(sig_width, 5, panel.name if panel.name else panel.username, 0, 2, 'C')
+        pdf.set_font('Arial', 'I', 8)
+        pdf.cell(sig_width, 5, "Panel Member", 0, 2, 'C')
+        pdf.set_font('Arial', 'B', 12) # Reset font
+        
+    # Admin (Head)
+    pdf.ln(40) # Space after panels
+    if pdf.get_y() > 170: pdf.add_page() # Check for page break
+    
+    admin_user = User.query.filter_by(role='admin').first()
+    if admin_user:
+        pdf.cell(0, 10, "____________________", 0, 1, 'C')
+        pdf.cell(0, 5, admin_user.name if admin_user.name else "Administrator", 0, 1, 'C')
+        pdf.set_font('Arial', 'I', 8)
+        pdf.cell(0, 5, "Head Tabulator", 0, 1, 'C')
+        
+    response = make_response(pdf.output(dest='S').encode('latin-1'))
+    response.headers['Content-Type'] = 'application/pdf'
+    response.headers['Content-Disposition'] = f'attachment; filename={program.code}_results.pdf'
+    return response
+</file>
+
+<file path="website/auth.py">
+from flask import Blueprint, render_template, request, flash, redirect, url_for
+from .models import User
+from . import db
+from flask_login import login_user, login_required, logout_user, current_user
+from werkzeug.security import check_password_hash
+
+auth = Blueprint('auth', __name__)
+
+@auth.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == 'POST':
+        username = request.form.get('username')
+        password = request.form.get('password')
+        
+        user = User.query.filter_by(username=username).first()
+        
+        if user:
+            if check_password_hash(user.password, password):
+                flash('Logged in successfully!', category='success')
+                login_user(user, remember=True)
+                if user.role == 'admin':
+                    return redirect(url_for('admin.dashboard'))
+                else:
+                    return redirect(url_for('panel.dashboard'))
+            else:
+                flash('Incorrect password, try again.', category='error')
+        else:
+            flash('User does not exist.', category='error')
+            
+    return render_template("login.html", user=current_user)
+
+@auth.route('/logout')
+@login_required
+def logout():
+    logout_user()
+    return redirect(url_for('auth.login'))
+</file>
+
+<file path="website/config.py">
+from os import path
+
+class Config:
+    SECRET_KEY = 'dev_key_change_in_prod'
+    SQLALCHEMY_DATABASE_URI = f'sqlite:///{path.abspath(path.join(path.dirname(__file__), "..", "instance", "database.db"))}'
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
+</file>
+
+<file path="website/models.py">
+from . import db
+from flask_login import UserMixin
+from sqlalchemy.sql import func
+
+class User(db.Model, UserMixin):
+    id = db.Column(db.Integer, primary_key=True)
+    username = db.Column(db.String(150), unique=True, nullable=False)
+    password = db.Column(db.String(150), nullable=False) # Hashed
+    name = db.Column(db.String(150), nullable=True) # Real Name
+    role = db.Column(db.String(50), nullable=False) # 'admin' or 'panel'
+    # For panels:
+    program_id = db.Column(db.Integer, db.ForeignKey('program.id'), nullable=True)
+    
+    # Relationships
+    scores = db.relationship('Score', backref='panel', lazy=True)
+
+class Program(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    code = db.Column(db.String(20), unique=True, nullable=False) # BSCS, BSIT...
+    name = db.Column(db.String(150), nullable=False)
+    
+    teams = db.relationship('Team', backref='program', lazy=True)
+    panel_users = db.relationship('User', backref='program', lazy=True)
+
+class Team(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(150), nullable=False)
+    program_id = db.Column(db.Integer, db.ForeignKey('program.id'), nullable=False)
+    
+    scores = db.relationship('Score', backref='team', lazy=True)
+
+class Category(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(150), nullable=False)
+    
+    criteria = db.relationship('Criterion', backref='category', lazy=True)
+
+class Criterion(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(150), nullable=False)
+    max_score = db.Column(db.Integer, nullable=False)
+    category_id = db.Column(db.Integer, db.ForeignKey('category.id'), nullable=False)
+    
+    scores = db.relationship('Score', backref='criterion', lazy=True)
+
+class Score(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    score_value = db.Column(db.Integer, nullable=False)
+    
+    team_id = db.Column(db.Integer, db.ForeignKey('team.id'), nullable=False)
+    criterion_id = db.Column(db.Integer, db.ForeignKey('criterion.id'), nullable=False)
+    panel_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+</file>
+
+<file path="website/panel.py">
+from flask import Blueprint, render_template, request, flash, redirect, url_for
+from flask_login import login_required, current_user
+from functools import wraps
+from .models import Team, Category, Criterion, Score, db
+
+panel = Blueprint('panel', __name__)
+
+def panel_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if not current_user.is_authenticated or current_user.role != 'panel':
+            flash('You do not have permission to access this page.', category='error')
+            return redirect(url_for('auth.login'))
+        return f(*args, **kwargs)
+    return decorated_function
+
+@panel.route('/panel/dashboard')
+@login_required
+@panel_required
+def dashboard():
+    # Show teams in panel's program
+    teams = Team.query.filter_by(program_id=current_user.program_id).all()
+    
+    # Check which teams are already scored by this panel
+    scored_teams = []
+    for team in teams:
+        # Check if any score exists for this team by this panel
+        # A more robust check might be if ALL criteria are scored, but simplistic check is if ANY score exists
+        has_score = Score.query.filter_by(team_id=team.id, panel_id=current_user.id).first()
+        scored_teams.append({
+            'team': team,
+            'has_scored': True if has_score else False
+        })
+        
+    return render_template("panel/dashboard.html", scored_teams=scored_teams)
+
+@panel.route('/panel/score/<int:team_id>', methods=['GET', 'POST'])
+@login_required
+@panel_required
+def score_team(team_id):
+    team = Team.query.get_or_404(team_id)
+    
+    # Verify team belongs to panel's program
+    if team.program_id != current_user.program_id:
+        flash('You can only score teams in your assigned program.', category='error')
+        return redirect(url_for('panel.dashboard'))
+        
+    categories = Category.query.all()
+    
+    if request.method == 'POST':
+        # Process scores
+        try:
+            for category in categories:
+                for criterion in category.criteria:
+                    input_name = f'score_{criterion.id}'
+                    score_val = request.form.get(input_name)
+                    if score_val:
+                        # Check if score exists to update or create new
+                        existing_score = Score.query.filter_by(
+                            team_id=team.id,
+                            criterion_id=criterion.id,
+                            panel_id=current_user.id
+                        ).first()
+                        
+                        if existing_score:
+                            existing_score.score_value = int(score_val)
+                        else:
+                            new_score = Score(
+                                score_value=int(score_val),
+                                team_id=team.id,
+                                criterion_id=criterion.id,
+                                panel_id=current_user.id
+                            )
+                            db.session.add(new_score)
+            
+            db.session.commit()
+            flash('Scores submitted successfully!', category='success')
+            return redirect(url_for('panel.dashboard'))
+        except Exception as e:
+            db.session.rollback()
+            flash(f'Error submitting scores: {str(e)}', category='error')
+
+    # Pre-fill existing scores if any
+    existing_scores = {}
+    scores_query = Score.query.filter_by(team_id=team.id, panel_id=current_user.id).all()
+    for s in scores_query:
+        existing_scores[s.criterion_id] = s.score_value
+
+    return render_template("panel/scoring_sheet.html", team=team, categories=categories, existing_scores=existing_scores)
+</file>
+
+<file path="website/script_append.js">
+// Mobile Menu Toggle
+const mobileMenuIcon = document.querySelector('.mobile-menu-icon');
+const navLinks = document.querySelector('.nav-links');
+
+if (mobileMenuIcon) {
+    mobileMenuIcon.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+    });
+}
+</file>
+
+<file path="website/static/admin_scoreboard.css">
+.fade-in-row {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+</file>
+
+<file path="website/static/admin_scoreboard.js">
+const updateScoreboard = async () => {
+    try {
+        const programId = document.getElementById('program-filter').value;
+        const response = await fetch(`/admin/api/scoreboard?program_id=${programId}`);
+        if (!response.ok) throw new Error('Network response was not ok');
+
+        const data = await response.json();
+        const tbody = document.getElementById('scoreboard-body');
+        const timerSpan = document.getElementById('refresh-timer');
+
+        // Clear existing content
+        tbody.innerHTML = '';
+
+        if (data.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="4" style="padding: 2rem; text-align: center;">No scores calculated yet.</td>
+                </tr>`;
+        } else {
+            data.forEach((team, index) => {
+                const row = document.createElement('tr');
+                row.style.borderBottom = '1px solid #eee';
+                row.classList.add('fade-in-row'); // Add animation class
+
+                // Highlight 1st place
+                if (index === 0) {
+                    row.style.backgroundColor = '#f3e5f5';
+                }
+
+                row.innerHTML = `
+                    <td style="padding: 1rem; font-weight: bold; font-size: 1.2rem; color: var(--primary-color);">${team.rank}</td>
+                    <td style="padding: 1rem; font-weight: bold;">${team.name}</td>
+                    <td style="padding: 1rem;">${team.program}</td>
+                    <td style="padding: 1rem; font-weight: bold; font-size: 1.2rem;">${team.total_score}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Update timestamp
+        const now = new Date();
+        timerSpan.innerText = `Last updated: ${now.toLocaleTimeString()}`;
+        timerSpan.style.color = '#28a745'; // Green for success
+
+    } catch (error) {
+        console.error('Error fetching scores:', error);
+        const timerSpan = document.getElementById('refresh-timer');
+        timerSpan.innerText = 'Connection lost. Retrying...';
+        timerSpan.style.color = '#dc3545'; // Red for error
+    }
+};
+
+// Poll every 3 seconds
+setInterval(updateScoreboard, 3000);
+
+// Update immediately on filter change
+document.getElementById('program-filter').addEventListener('change', updateScoreboard);
+</file>
+
+<file path="website/static/admin_teams.js">
+const programFilter = document.getElementById('program-filter');
+
+async function updateTeamsList() {
+    const programId = programFilter.value;
+
+    try {
+        const response = await fetch(`/admin/api/teams?program_id=${programId}`);
+        if (!response.ok) throw new Error('Failed to fetch teams');
+
+        const teams = await response.json();
+        const tbody = document.getElementById('teams-tbody');
+
+        // Clear existing content
+        tbody.innerHTML = '';
+
+        if (teams.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="3" style="padding: 0.5rem; color: #888;">No teams found.</td>
+                </tr>`;
+        } else {
+            teams.forEach(team => {
+                // Create main row
+                const mainRow = document.createElement('tr');
+                mainRow.style.borderBottom = '1px solid #eee';
+                mainRow.innerHTML = `
+                    <td style="padding: 0.5rem; font-weight: bold;">${team.name}</td>
+                    <td style="padding: 0.5rem;">${team.program_code}</td>
+                    <td style="padding: 0.5rem;">
+                        <button class="btn"
+                            style="background-color: #ffc107; color: #000; padding: 0.25rem 0.5rem; font-size: 0.8rem;"
+                            onclick="const el = document.getElementById('edit-team-${team.id}'); el.style.display = (el.style.display === 'block') ? 'none' : 'block'">Edit</button>
+                        
+                        <form method="POST" style="display:inline;">
+                            <input type="hidden" name="delete" value="true">
+                            <input type="hidden" name="id" value="${team.id}">
+                            <button type="submit" class="btn"
+                                style="background-color: #dc3545; padding: 0.25rem 0.5rem; font-size: 0.8rem;"
+                                onclick="return confirm('Delete ${team.name}?')">Delete</button>
+                        </form>
+                    </td>
+                `;
+                tbody.appendChild(mainRow);
+
+                // Create edit form row
+                const editRow = document.createElement('tr');
+                editRow.innerHTML = `
+                    <td colspan="3" style="padding: 0;">
+                        <div id="edit-team-${team.id}" class="edit-form">
+                            <h4>Edit Team: ${team.name}</h4>
+                            <form method="POST">
+                                <input type="hidden" name="edit" value="true">
+                                <input type="hidden" name="id" value="${team.id}">
+                                <div class="form-group">
+                                    <label>Team Name</label>
+                                    <input type="text" name="name" value="${team.name}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Program</label>
+                                    <select name="program_id" required>
+                                        ${programsData.map(prog => `
+                                            <option value="${prog.id}" ${prog.id === team.program_id ? 'selected' : ''}>
+                                                ${prog.code}
+                                            </option>
+                                        `).join('')}
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn">Update Team</button>
+                            </form>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(editRow);
+            });
+        }
+    } catch (error) {
+        console.error('Error fetching teams:', error);
+    }
+}
+
+// Update on filter change
+if (programFilter) {
+    programFilter.addEventListener('change', updateTeamsList);
+}
+</file>
+
+<file path="website/static/admin_users.js">
+const roleSelect = document.getElementById('role-select');
+const programGroup = document.getElementById('program-select-group');
+
+roleSelect.addEventListener('change', function () {
+    if (this.value === 'admin') {
+        programGroup.style.display = 'none';
+    } else {
+        programGroup.style.display = 'block';
+    }
+});
+</file>
+
+<file path="website/static/edit_form.css">
+.edit-form {
+    display: none;
+    margin-top: 1rem;
+    padding: 1rem;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+</file>
+
+<file path="website/static/home.css">
+/* Bento Grid Layout */
+    .bento-container {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: auto auto auto;
+        gap: 1.5rem;
+        max-width: 1200px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+    }
+
+    .bento-card {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-radius: 24px;
+        padding: 2rem;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        overflow: hidden;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .bento-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 40px rgba(31, 38, 135, 0.15);
+        border-color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* Grid Spans */
+    .span-4 {
+        grid-column: span 4;
+    }
+
+    .span-3 {
+        grid-column: span 3;
+    }
+
+    .span-2 {
+        grid-column: span 2;
+    }
+
+    .span-1 {
+        grid-column: span 1;
+    }
+
+    .row-2 {
+        grid-row: span 2;
+    }
+
+    /* Specific Card Styles */
+    .hero-card {
+        background: linear-gradient(135deg, rgba(106, 13, 173, 0.9), rgba(147, 112, 219, 0.8)),
+        url("{{ url_for('static', filename='images/background.png') }}");
+        background-size: cover;
+        background-position: center;
+        color: white;
+        text-align: left;
+        align-items: flex-start;
+        min-height: 300px;
+    }
+
+    .mission-card {
+        background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    }
+
+    .stats-card {
+        background: var(--primary-color);
+        color: white;
+        text-align: center;
+    }
+
+    .image-card {
+        padding: 0;
+        border: none;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .image-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 24px;
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    .feature-card {
+        text-align: center;
+        align-items: center;
+    }
+
+    .credits-card {
+        background: #212529;
+        color: rgba(255, 255, 255, 0.8);
+        text-align: center;
+        align-items: center;
+    }
+
+    /* Typography & Icons */
+    .bento-title {
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .bento-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        color: var(--primary-color);
+    }
+
+    .text-gradient {
+        background: linear-gradient(45deg, var(--jpcs-maroon), var(--jpcs-orange));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+        .bento-container {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .span-4,
+        .span-3 {
+            grid-column: span 2;
+        }
+
+        .span-2,
+        .span-1 {
+            grid-column: span 1;
+        }
+
+        /* Reset */
+    }
+
+    @media (max-width: 600px) {
+        .bento-container {
+            grid-template-columns: 1fr;
+        }
+
+        .span-4,
+        .span-3,
+        .span-2,
+        .span-1 {
+            grid-column: span 1;
+        }
+
+        .row-2 {
+            grid-row: span 1;
+        }
+    }
+
+    </style>
+</file>
+
+<file path="website/static/panel_dashboard.css">
+.team-list a:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+</file>
+
+<file path="website/static/panel_dashboard.js">
+const searchInput = document.getElementById('team-search');
+const teamCards = document.querySelectorAll('.team-card');
+const noResultsMessage = document.getElementById('no-results-message');
+
+searchInput.addEventListener('input', function () {
+    const searchTerm = this.value.toLowerCase().trim();
+    let visibleCount = 0;
+
+    teamCards.forEach(card => {
+        const teamName = card.getAttribute('data-team-name');
+
+        if (teamName.includes(searchTerm)) {
+            card.style.display = '';
+            visibleCount++;
+        } else {
+            card.style.display = 'none';
+        }
+    });
+
+    // Show/hide "no results" message
+    if (visibleCount === 0 && teamCards.length > 0) {
+        noResultsMessage.style.display = 'block';
+    } else {
+        noResultsMessage.style.display = 'none';
+    }
+});
+</file>
+
+<file path="website/static/panel_scoring.js">
+document.addEventListener('DOMContentLoaded', () => {
+    const form = document.querySelector('form');
+    const submitBtn = document.querySelector('button[type="submit"]');
+    const offlineAlert = document.getElementById('offline-alert');
+    const restoredAlert = document.getElementById('restored-alert');
+    // teamId and panelId are expected to be defined in global scope from the template
+    const storageKey = `scores_panel_${panelId}_team_${teamId}`;
+
+    // Load saved scores from LocalStorage
+    const loadSavedScores = () => {
+        const savedData = localStorage.getItem(storageKey);
+        if (savedData) {
+            const scores = JSON.parse(savedData);
+            let restoredCount = 0;
+
+            Object.keys(scores).forEach(key => {
+                const input = document.querySelector(`input[name="${key}"]`);
+                const output = document.querySelector(`#output_${key.split('_')[1]}`);
+
+                if (input && input.value !== scores[key]) {
+                    input.value = scores[key];
+                    if (output) output.innerText = scores[key];
+                    restoredCount++;
+                }
+            });
+
+            if (restoredCount > 0) {
+                restoredAlert.style.display = 'block';
+                setTimeout(() => restoredAlert.style.display = 'none', 5000);
+            }
+        }
+    };
+
+    // Save scores to LocalStorage on input
+    const saveScores = () => {
+        const formData = new FormData(form);
+        const scores = {};
+        for (let [key, value] of formData.entries()) {
+            if (key.startsWith('score_')) {
+                scores[key] = value;
+            }
+        }
+        localStorage.setItem(storageKey, JSON.stringify(scores));
+    };
+
+    // Clear LocalStorage on successful submit
+    form.addEventListener('submit', (e) => {
+        if (!navigator.onLine) {
+            e.preventDefault();
+            alert("You are offline. Cannot submit scores.");
+            return;
+        }
+        localStorage.removeItem(storageKey);
+    });
+
+    // Listen for input changes
+    form.addEventListener('input', saveScores);
+
+    // Connection Status Handling
+    const updateOnlineStatus = () => {
+        if (navigator.onLine) {
+            offlineAlert.style.display = 'none';
+            submitBtn.disabled = false;
+            submitBtn.innerText = 'Submit Scores';
+            submitBtn.style.opacity = '1';
+            submitBtn.style.cursor = 'pointer';
+        } else {
+            offlineAlert.style.display = 'block';
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'Waiting for Connection...';
+            submitBtn.style.opacity = '0.7';
+            submitBtn.style.cursor = 'not-allowed';
+        }
+    };
+
+    window.addEventListener('online', updateOnlineStatus);
+    window.addEventListener('offline', updateOnlineStatus);
+
+    // Initial checks
+    loadSavedScores();
+    updateOnlineStatus();
+});
+</file>
+
+<file path="website/static/script.js">
+document.addEventListener('DOMContentLoaded', () => {
+    // Reveal animations on scroll/load
+    const revealElements = document.querySelectorAll('.card, .navbar, .alert, h1, h2, h3, table');
+
+    const revealOnScroll = () => {
+        const windowHeight = window.innerHeight;
+        const elementVisible = 50;
+
+        revealElements.forEach((element, index) => {
+            const elementTop = element.getBoundingClientRect().top;
+            if (elementTop < windowHeight - elementVisible) {
+                // Add staggered delay for initial load
+                if (!element.classList.contains('active')) {
+                    element.style.transitionDelay = `${index * 0.1}s`;
+                    element.classList.add('active');
+                }
+            }
+        });
+    };
+
+    window.addEventListener('scroll', revealOnScroll);
+    // Trigger once on load
+    revealOnScroll();
+
+    // Input Focus Effects
+    const inputs = document.querySelectorAll('input, select');
+    inputs.forEach(input => {
+        input.addEventListener('focus', () => {
+            input.parentElement.classList.add('focused');
+        });
+        input.addEventListener('blur', () => {
+            if (input.value === '') {
+                input.parentElement.classList.remove('focused');
+            }
+        });
+    });
+
+    // Close Alerts automatically
+    const alerts = document.querySelectorAll('.alert');
+    alerts.forEach(alert => {
+        setTimeout(() => {
+            alert.style.opacity = '0';
+            setTimeout(() => {
+                alert.remove();
+            }, 500);
+        }, 3000);
+    });
+    // Mobile Menu Toggle
+    const mobileMenuIcon = document.querySelector('.mobile-menu-icon');
+    const navLinks = document.querySelector('.nav-links');
+
+    if (mobileMenuIcon) {
+        mobileMenuIcon.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    }
+});
+</file>
+
+<file path="website/static/style.css">
+:root {
+    --primary-color: #6a0dad;
+    --primary-dark: #4b0082;
+    --secondary-color: #9370db;
+    --accent-color: #ffd700;
+    --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.18);
+    --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    --text-color: #2c3e50;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+
+    /* JPCS Branding Colors */
+    --jpcs-maroon: #800000;
+    --jpcs-orange: #E35205;
+    --jpcs-light: #F8F9FA;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    /* background: #0f0c29; */
+    /* background: linear-gradient(to right, #24243e, #302b63, #0f0c29); */
+    background: url('images/background.png') no-repeat center center fixed;
+    background-size: cover;
+    color: var(--text-color);
+    overflow-x: hidden;
+    display: flex;
+    /* Added for sticky footer */
+    flex-direction: column;
+    padding-bottom: 60px;
+    /* Prevent content behind fixed footer */
+}
+
+.login-container {
+    max-width: 400px;
+    margin: 0 auto;
+    margin-top: 5rem;
+}
+
+/* Navbar */
+.navbar {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: flex-start;
+    /* Changed for alignment */
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-bottom: var(--glass-border);
+    animation: slideDown 0.8s ease forwards;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.navbar .brand {
+    margin-right: auto;
+    /* Pushes subsequent items to the right */
+}
+
+/* Brand Logo */
+.brand-logo {
+    height: 40px;
+    /* Adjust height to fit navbar */
+    width: auto;
+    vertical-align: middle;
+}
+
+.navbar .nav-links a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    margin-left: 1.5rem;
+    font-weight: 500;
+    transition: color 0.3s;
+    position: relative;
+}
+
+.navbar .nav-links a:hover {
+    color: #fff;
+}
+
+/* Container */
+.container {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    /* Ensure full width */
+    flex: 1;
+    /* Push footer down */
+    animation: fadePageIn 0.8s ease-out;
+}
+
+@keyframes fadePageIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Cards & Glassmorphism */
+.card {
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.3);
+}
+
+/* Reveal Animation Class */
+.active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 0.8s ease-out;
+}
+
+h1,
+h2,
+h3 {
+    color: #fff;
+    margin-top: 0;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+h3 {
+    color: var(--primary-dark);
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    filter: brightness(1.1);
+}
+
+/* Forms */
+.login-container {
+    max-width: 400px;
+    margin: 0;
+    /* Margin handled by flex wrapper */
+    width: 100%;
+}
+
+.center-screen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    /* Occupy remaining screen height */
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #444;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"],
+select {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    background: rgba(255, 255, 255, 0.9);
+    transition: all 0.3s;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(106, 13, 173, 0.1);
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 1rem;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+th {
+    background: var(--primary-color);
+    color: #fff;
+    padding: 1rem;
+    text-align: left;
+}
+
+td {
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.6);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+tr:hover td {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+/* Alerts - Toast Style */
+.alert {
+    padding: 1rem 1.5rem;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    animation: slideInRight 0.5s ease-out;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1100;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    min-width: 300px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.alert-success {
+    background: linear-gradient(135deg, rgba(17, 153, 142, 0.9), rgba(56, 239, 125, 0.9));
+}
+
+.alert-error {
+    background: linear-gradient(135deg, rgba(203, 45, 62, 0.9), rgba(239, 71, 58, 0.9));
+}
+
+/* Dashboard Grid */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.dashboard-card {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 2rem;
+    border-radius: 16px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--text-color);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    min-height: 200px;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    background: #fff;
+}
+
+.dashboard-card i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.dashboard-card h3 {
+    margin: 0.5rem 0;
+    font-size: 1.25rem;
+    color: #333;
+    font-weight: 600;
+}
+
+.dashboard-card p {
+    color: #666;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* Range Input - Enhanced Visibility */
+.score-slider {
+    -webkit-appearance: none;
+    width: 100%;
+    flex: 1;
+    background: transparent;
+    height: 30px;
+    /* Increased height for touch area */
+    margin: 0;
+}
+
+.score-slider:focus {
+    outline: none;
+}
+
+/* Track - Webkit */
+.score-slider::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 12px;
+    cursor: pointer;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    transition: background 0.3s;
+}
+
+.score-slider:hover::-webkit-slider-runnable-track {
+    background: rgba(0, 0, 0, 0.15);
+}
+
+/* Thumb - Webkit */
+.score-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 28px;
+    width: 28px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    cursor: pointer;
+    margin-top: -9px;
+    /* Centers thumb on track (12px track / 2 - 28px thumb / 2) */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s, background 0.2s;
+    border: 3px solid #fff;
+}
+
+.score-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+    background: var(--primary-dark);
+}
+
+/* Firefox Styles */
+.score-slider::-moz-range-track {
+    width: 100%;
+    height: 12px;
+    cursor: pointer;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.score-slider::-moz-range-thumb {
+    height: 28px;
+    width: 28px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: var(--primary-color);
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* User Greeting Visibility & Alignment */
+.user-greeting {
+    color: #ffffff !important;
+    font-weight: 600;
+    margin-right: 1rem;
+    margin-left: auto;
+    /* Push to right */
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    white-space: nowrap;
+}
+
+/* Footer Styling */
+.footer {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: var(--glass-border);
+    padding: 0.8rem 0;
+    width: 100%;
+    color: #fff;
+    text-align: left;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.footer-logo {
+    height: 24px;
+    width: auto;
+}
+
+.footer p {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Responsive Header */
+.mobile-menu-icon {
+    display: none;
+    font-size: 1.5rem;
+    color: #fff;
+    cursor: pointer;
+    margin-left: 0;
+}
+
+@media (max-width: 700px) {
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .mobile-menu-icon {
+        display: block;
+    }
+
+    .user-greeting {
+        margin-right: 1rem;
+        font-size: 0.85rem;
+        margin-left: auto;
+    }
+
+    .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        text-align: center;
+        margin-top: 1rem;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 1rem;
+        border-radius: 8px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        margin: 0.5rem 0;
+        display: block;
+    }
+
+    .navbar .nav-links a {
+        margin-left: 0;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .footer p {
+        font-size: 0.8rem;
+    }
+}
+</file>
+
+<file path="website/style_append.css">
+/* Responsive Header */
+.mobile-menu-icon {
+    display: none;
+    font-size: 1.5rem;
+    color: #fff;
+    cursor: pointer;
+}
+
+@media (max-width: 700px) {
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .mobile-menu-icon {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        text-align: center;
+        margin-top: 1rem;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 1rem;
+        border-radius: 8px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        margin: 0.5rem 0;
+        display: block;
+    }
+
+    .navbar .nav-links a {
+        margin-left: 0;
+    }
+}
+</file>
+
+<file path="website/style_brand.css">
+/* Brand Logo */
+.brand-logo {
+    height: 40px;
+    /* Adjust height to fit navbar */
+    width: auto;
+    vertical-align: middle;
+}
+
+/* Footer Styling */
+.footer {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: var(--glass-border);
+    padding: 1rem 0;
+    margin-top: auto;
+    /* Push to bottom if flex container */
+    width: 100%;
+    color: #fff;
+    text-align: center;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.footer-logo {
+    height: 40px;
+    width: auto;
+}
+
+.footer p {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+@media (max-width: 600px) {
+    .footer-content {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .footer p {
+        font-size: 0.8rem;
+    }
+}
+</file>
+
+<file path="website/style_footer_refine.css">
+/* Footer Styling - Aligned Left & Smaller */
+.footer {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: var(--glass-border);
+    padding: 0.8rem 0;
+    /* Reduced padding */
+    margin-top: auto;
+    width: 100%;
+    color: #fff;
+    text-align: left;
+    /* Aligned left */
+}
+
+.footer-content {
+    display: flex;
+    justify-content: flex-start;
+    /* Aligned left */
+    align-items: center;
+    gap: 0.8rem;
+    /* Reduced gap */
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    /* Added padding for left alignment aesthetics */
+}
+
+.footer-logo {
+    height: 30px;
+    /* Smaller logo */
+    width: auto;
+}
+
+.footer p {
+    margin: 0;
+    font-size: 0.8rem;
+    /* Smaller text */
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.8);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 600px) {
+    .footer-content {
+        flex-direction: row;
+        /* Keep row on mobile if possible, or wrap */
+        flex-wrap: wrap;
+        justify-content: center;
+        /* Center on very small screens? or keep left */
+    }
+}
+</file>
+
+<file path="website/style_refine_2.css">
+/* User Greeting Visibility & Alignment */
+.user-greeting {
+    color: #ffffff !important;
+    /* Force white for visibility */
+    font-weight: 600;
+    /* Make it bolder */
+    margin-right: 1rem;
+    margin-left: auto;
+    /* Ensure it pushes to the right if brand doesn't */
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    /* Add shadow for contrast */
+}
+
+@media (max-width: 700px) {
+    .user-greeting {
+        margin-right: 0.5rem;
+        font-size: 0.85rem;
+        text-align: right;
+    }
+}
+</file>
+
+<file path="website/style_refine.css">
+/* User Greeting and Navbar Adjustments */
+.navbar {
+    justify-content: flex-start;
+    /* Changed from space-between to allow margin-auto on brand */
+}
+
+.brand {
+    margin-right: auto;
+}
+
+.user-greeting {
+    color: rgba(255, 255, 255, 0.9);
+    margin-right: 1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+@media (max-width: 700px) {
+    .user-greeting {
+        margin-right: 1rem;
+        font-size: 0.8rem;
+        text-align: right;
+    }
+}
+</file>
+
+<file path="website/templates/admin/connect.html">
+{% extends "base.html" %}
+
+{% block title %}Connect Devices{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 2rem auto; text-align: center;">
+    <h2 style="margin-bottom: 1.5rem; color: var(--primary-color);">Connect Devices</h2>
+
+    <div
+        style="background: #fff; padding: 1rem; border-radius: 8px; display: inline-block; margin-bottom: 1.5rem; border: 1px solid #ddd;">
+        <img src="data:image/png;base64,{{ qr_code }}" alt="QR Code" style="width: 250px; height: 250px;">
+    </div>
+
+    <p style="margin-bottom: 1rem; font-size: 1.1rem;">Scan this QR code with the panel's device to connect.</p>
+
+    <div style="background: rgba(0,0,0,0.05); padding: 1rem; border-radius: 8px; margin-bottom: 2rem;">
+        <p style="margin: 0; font-family: monospace; font-size: 1.2rem; color: #333;">{{ url }}</p>
+    </div>
+
+    <a href="/admin/dashboard" class="btn">
+        <i class="fas fa-arrow-left"></i> Back to Dashboard
+    </a>
+</div>
+{% endblock %}
+</file>
+
+<file path="website/templates/admin/criteria.html">
+{% extends "base.html" %}
+
+{% block title %}Manage Criteria{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+    <h1>Manage Categories & Criteria</h1>
+    <a href="/admin/dashboard" class="btn" style="background-color: #666;">Back to Dashboard</a>
+</div>
+
+<div class="card">
+    <h3>Add Category</h3>
+    <form method="POST">
+        <input type="hidden" name="add_category" value="true">
+        <div class="form-group">
+            <label>Category Name (e.g., Presentation)</label>
+            <input type="text" name="name" required>
+        </div>
+        <button type="submit" class="btn">Add Category</button>
+    </form>
+</div>
+
+<div class="card">
+    <h3>Add Criterion to Category</h3>
+    <form method="POST">
+        <input type="hidden" name="add_criterion" value="true">
+        <div class="form-group">
+            <label>Select Category</label>
+            <select name="category_id" required
+                style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;">
+                <option value="" disabled selected>Select Category</option>
+                {% for category in categories %}
+                <option value="{{ category.id }}">{{ category.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Criterion Name (e.g., Clarity)</label>
+            <input type="text" name="name" required>
+        </div>
+        <div class="form-group">
+            <label>Max Score</label>
+            <input type="number" name="max_score" required min="1" value="10">
+        </div>
+        <button type="submit" class="btn">Add Criterion</button>
+    </form>
+</div>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='edit_form.css') }}">
+
+<div class="card">
+    <h3>Existing Criteria</h3>
+    {% for category in categories %}
+    <div style="margin-bottom: 2rem; border-bottom: 1px solid #ccc; padding-bottom: 1rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h4 style="color: var(--primary-color);">{{ category.name }}</h4>
+            <div>
+                <button class="btn"
+                    style="background-color: #ffc107; color: #000; padding: 0.25rem 0.5rem; font-size: 0.8rem;"
+                    onclick="const el = document.getElementById('edit-cat-{{ category.id }}'); el.style.display = (el.style.display === 'block') ? 'none' : 'block'">Edit</button>
+                <form method="POST" style="display:inline;">
+                    <input type="hidden" name="delete_category" value="true">
+                    <input type="hidden" name="id" value="{{ category.id }}">
+                    <button type="submit" class="btn"
+                        style="background-color: #dc3545; padding: 0.25rem 0.5rem; font-size: 0.8rem;"
+                        onclick="return confirm('Delete category {{ category.name }} and ALL its criteria?')">Delete
+                        Category</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="edit-cat-{{ category.id }}" class="edit-form">
+            <h5>Edit Category</h5>
+            <form method="POST">
+                <input type="hidden" name="edit_category" value="true">
+                <input type="hidden" name="id" value="{{ category.id }}">
+                <div class="form-group">
+                    <label>Category Name</label>
+                    <input type="text" name="name" value="{{ category.name }}" required>
+                </div>
+                <button type="submit" class="btn">Update Category</button>
+            </form>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; margin-top: 0.5rem;">
+            <thead>
+                <tr style="text-align: left; background-color: #f0f0f0;">
+                    <th style="padding: 0.5rem;">Criterion</th>
+                    <th style="padding: 0.5rem;">Max Score</th>
+                    <th style="padding: 0.5rem;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for criterion in category.criteria %}
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 0.5rem;">{{ criterion.name }}</td>
+                    <td style="padding: 0.5rem;">{{ criterion.max_score }}</td>
+                    <td style="padding: 0.5rem;">
+                        <button class="btn"
+                            style="background-color: #ffc107; color: #000; padding: 0.25rem 0.5rem; font-size: 0.8rem;"
+                            onclick="const el = document.getElementById('edit-crit-{{ criterion.id }}'); el.style.display = (el.style.display === 'block') ? 'none' : 'block'">Edit</button>
+
+                        <form method="POST" style="display:inline;">
+                            <input type="hidden" name="delete_criterion" value="true">
+                            <input type="hidden" name="id" value="{{ criterion.id }}">
+                            <button type="submit" class="btn"
+                                style="background-color: #dc3545; padding: 0.25rem 0.5rem; font-size: 0.8rem;"
+                                onclick="return confirm('Delete criterion {{ criterion.name }}?')">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="3" style="padding: 0;">
+                        <div id="edit-crit-{{ criterion.id }}" class="edit-form">
+                            <h5>Edit Criterion</h5>
+                            <form method="POST">
+                                <input type="hidden" name="edit_criterion" value="true">
+                                <input type="hidden" name="id" value="{{ criterion.id }}">
+                                <div class="form-group">
+                                    <label>Criterion Name</label>
+                                    <input type="text" name="name" value="{{ criterion.name }}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Max Score</label>
+                                    <input type="number" name="max_score" value="{{ criterion.max_score }}" required>
+                                </div>
+                                <button type="submit" class="btn">Update Criterion</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="3" style="padding: 0.5rem; color: #888;">No criteria in this category.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p>No categories found.</p>
+    {% endfor %}
+</div>
+{% endblock %}
+</file>
+
+<file path="website/templates/admin/dashboard.html">
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div style="text-align: center; margin-bottom: 3rem;">
+    <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Admin Dashboard</h1>
+    <p style="color: rgba(255,255,255,0.8); font-size: 1.1rem;">Welcome back, {{ current_user.name }}</p>
+</div>
+
+<div class="dashboard-grid">
+    <a href="/admin/programs" class="dashboard-card">
+        <i class="fas fa-university"></i>
+        <h3>Manage Programs</h3>
+        <p>Add or edit academic programs</p>
+    </a>
+
+    <a href="/admin/teams" class="dashboard-card">
+        <i class="fas fa-users"></i>
+        <h3>Manage Teams</h3>
+        <p>Register teams and assign programs</p>
+    </a>
+
+    <a href="/admin/criteria" class="dashboard-card">
+        <i class="fas fa-list-check"></i>
+        <h3>Manage Criteria</h3>
+        <p>Set categories and scoring rules</p>
+    </a>
+
+    <a href="/admin/users" class="dashboard-card">
+        <i class="fas fa-user-shield"></i>
+        <h3>Manage Users</h3>
+        <p>Create Panel and Admin accounts</p>
+    </a>
+
+    <a href="/admin/scoreboard" class="dashboard-card" style="border-color: var(--accent-color);">
+        <i class="fas fa-trophy" style="background: none; -webkit-text-fill-color: var(--accent-color);"></i>
+        <h3>Live Scoreboard</h3>
+        <p>View real-time rankings</p>
+    </a>
+    <a href="/admin/connect" class="dashboard-card" style="border-color: #28a745;">
+        <i class="fas fa-qrcode" style="background: none; -webkit-text-fill-color: #28a745;"></i>
+        <h3>Connect Devices</h3>
+        <p>Scan QR execution to connect</p>
+    </a>
+</div>
+{% endblock %}
+</file>
+
+<file path="website/templates/admin/programs.html">
+{% extends "base.html" %}
+
+{% block title %}Manage Programs{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+    <h1>Manage Programs</h1>
+    <a href="/admin/dashboard" class="btn" style="background-color: #666;">Back to Dashboard</a>
+</div>
+
+<div class="card">
+    <h3>Add New Program</h3>
+    <form method="POST">
+        <input type="hidden" name="add" value="true">
+        <div class="form-group">
+            <label>Program Code (e.g., BSCS)</label>
+            <input type="text" name="code" required>
+        </div>
+        <div class="form-group">
+            <label>Program Name (e.g., Bachelor of Science in Computer Science)</label>
+            <input type="text" name="name" required>
+        </div>
+        <button type="submit" class="btn">Add Program</button>
+    </form>
+</div>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='edit_form.css') }}">
+
+<div class="card">
+    <h3>Existing Programs</h3>
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="text-align: left; border-bottom: 2px solid #eee;">
+                <th style="padding: 0.5rem;">Code</th>
+                <th style="padding: 0.5rem;">Name</th>
+                <th style="padding: 0.5rem;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for program in programs %}
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 0.5rem; font-weight: bold;">{{ program.code }}</td>
+                <td style="padding: 0.5rem;">{{ program.name }}</td>
+                <td style="padding: 0.5rem;">
+                    <a href="/admin/program/{{ program.id }}/pdf" class="btn" target="_blank"
+                        style="background-color: #17a2b8; color: #fff; padding: 0.25rem 0.5rem; font-size: 0.8rem; text-decoration: none; margin-right: 0.25rem;">
+                        <i class="fas fa-file-pdf"></i> PDF
+                    </a>
+
+                    <button class="btn"
+                        style="background-color: #ffc107; color: #000; padding: 0.25rem 0.5rem; font-size: 0.8rem;"
+                        onclick="const el = document.getElementById('edit-program-{{ program.id }}'); el.style.display = (el.style.display === 'block') ? 'none' : 'block'">Edit</button>
+
+                    <form method="POST" style="display:inline;">
+                        <input type="hidden" name="delete" value="true">
+                        <input type="hidden" name="id" value="{{ program.id }}">
+                        <button type="submit" class="btn"
+                            style="background-color: #dc3545; padding: 0.25rem 0.5rem; font-size: 0.8rem;"
+                            onclick="return confirm('Delete {{ program.code }}?')">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3" style="padding: 0;">
+                    <div id="edit-program-{{ program.id }}" class="edit-form">
+                        <h4>Edit Program: {{ program.code }}</h4>
+                        <form method="POST">
+                            <input type="hidden" name="edit" value="true">
+                            <input type="hidden" name="id" value="{{ program.id }}">
+                            <div class="form-group">
+                                <label>Program Code</label>
+                                <input type="text" name="code" value="{{ program.code }}" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Program Name</label>
+                                <input type="text" name="name" value="{{ program.name }}" required>
+                            </div>
+                            <button type="submit" class="btn">Update Program</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="3" style="padding: 0.5rem; color: #888;">No programs found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+</file>
+
+<file path="website/templates/admin/scoreboard.html">
+{% extends "base.html" %}
+
+{% block title %}Live Scoreboard{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <div>
+        <h1 style="margin-bottom: 0.5rem;">Live Scoreboard</h1>
+        <div style="font-size: 0.9rem; color: #666;">
+            <span id="refresh-timer">Refreshing in 5s...</span>
+        </div>
+    </div>
+
+    <!-- Filter Dropdown -->
+    <div>
+        <select id="program-filter"
+            style="padding: 0.5rem; border-radius: 8px; border: 1px solid #ddd; font-size: 1rem; outline: none;">
+            <option value="all">All Programs</option>
+            {% for program in programs %}
+            <option value="{{ program.id }}">{{ program.code }}</option>
+            {% endfor %}
+        </select>
+    </div>
+</div>
+
+<div class="card">
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="text-align: left; border-bottom: 2px solid var(--primary-color);">
+                <th style="padding: 1rem; font-size: 1.2rem;">Rank</th>
+                <th style="padding: 1rem; font-size: 1.2rem;">Team</th>
+                <th style="padding: 1rem; font-size: 1.2rem;">Program</th>
+                <th style="padding: 1rem; font-size: 1.2rem;">Total Score</th>
+            </tr>
+        </thead>
+        <tbody id="scoreboard-body">
+            {% for team in team_scores %}
+            <tr class="fade-in-row"
+                style="border-bottom: 1px solid #eee; background-color: {% if loop.index == 1 %}#f3e5f5{% endif %};">
+                <td style="padding: 1rem; font-weight: bold; font-size: 1.2rem; color: var(--primary-color);">{{
+                    loop.index }}</td>
+                <td style="padding: 1rem; font-weight: bold;">{{ team.name }}</td>
+                <td style="padding: 1rem;">{{ team.program }}</td>
+                <td style="padding: 1rem; font-weight: bold; font-size: 1.2rem;">{{ team.total_score }}</td>
+            </tr>
+            {% else %}
+            <tr id="no-scores-row">
+                <td colspan="4" style="padding: 2rem; text-align: center;">No scores calculated yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='admin_scoreboard.css') }}">
+<script src="{{ url_for('static', filename='admin_scoreboard.js') }}"></script>
+{% endblock %}
+</file>
+
+<file path="website/templates/admin/teams.html">
+{% extends "base.html" %}
+
+{% block title %}Manage Teams{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+    <h1>Manage Teams</h1>
+    <a href="/admin/dashboard" class="btn" style="background-color: #666;">Back to Dashboard</a>
+</div>
+
+<div class="card">
+    <h3>Add New Team</h3>
+    <form method="POST">
+        <input type="hidden" name="add" value="true">
+        <div class="form-group">
+            <label>Team Name</label>
+            <input type="text" name="name" required>
+        </div>
+        <div class="form-group">
+            <label>Program</label>
+            <select name="program_id" required
+                style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;">
+                <option value="" disabled selected>Select Program</option>
+                {% for program in programs %}
+                <option value="{{ program.id }}">{{ program.code }} - {{ program.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn">Add Team</button>
+    </form>
+</div>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='edit_form.css') }}">
+
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h3 style="margin: 0;">Existing Teams</h3>
+        <!-- Filter Dropdown -->
+        <select id="program-filter"
+            style="padding: 0.5rem; border-radius: 8px; border: 1px solid #ddd; font-size: 0.9rem; outline: none; max-width: 150px;">
+            <option value="all">All Programs</option>
+            {% for program in programs %}
+            <option value="{{ program.id }}">{{ program.code }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="text-align: left; border-bottom: 2px solid #eee;">
+                <th style="padding: 0.5rem;">Team Name</th>
+                <th style="padding: 0.5rem;">Program</th>
+                <th style="padding: 0.5rem;">Action</th>
+            </tr>
+        </thead>
+        <tbody id="teams-tbody">
+            {% for team in teams %}
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 0.5rem; font-weight: bold;">{{ team.name }}</td>
+                <td style="padding: 0.5rem;">{{ team.program.code }}</td>
+                <td style="padding: 0.5rem;">
+                    <button class="btn"
+                        style="background-color: #ffc107; color: #000; padding: 0.25rem 0.5rem; font-size: 0.8rem;"
+                        onclick="document.getElementById('edit-team-{{ team.id }}').style.display = document.getElementById('edit-team-{{ team.id }}').style.display === 'none' ? 'block' : 'none'">Edit</button>
+
+                    <form method="POST" style="display:inline;">
+                        <input type="hidden" name="delete" value="true">
+                        <input type="hidden" name="id" value="{{ team.id }}">
+                        <button type="submit" class="btn"
+                            style="background-color: #dc3545; padding: 0.25rem 0.5rem; font-size: 0.8rem;"
+                            onclick="return confirm('Delete {{ team.name }}?')">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3" style="padding: 0;">
+                    <div id="edit-team-{{ team.id }}" class="edit-form">
+                        <h4>Edit Team: {{ team.name }}</h4>
+                        <form method="POST">
+                            <input type="hidden" name="edit" value="true">
+                            <input type="hidden" name="id" value="{{ team.id }}">
+                            <div class="form-group">
+                                <label>Team Name</label>
+                                <input type="text" name="name" value="{{ team.name }}" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Program</label>
+                                <select name="program_id" required>
+                                    {% for program in programs %}
+                                    <option value="{{ program.id }}" {% if team.program_id==program.id %}selected{%
+                                        endif %}>{{ program.code }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <button type="submit" class="btn">Update Team</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% else %}
+            <tr id="no-teams-row">
+                <td colspan="3" style="padding: 0.5rem; color: #888;">No teams found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+    const programsData = {{ programs_data | tojson }};
+</script>
+<script src="{{ url_for('static', filename='admin_teams.js') }}"></script>
+{% endblock %}
+</file>
+
+<file path="website/templates/admin/users.html">
+{% extends "base.html" %}
+
+{% block title %}Manage Users{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+    <h1>Manage Users</h1>
+    <a href="/admin/dashboard" class="btn" style="background-color: #666;">Back to Dashboard</a>
+</div>
+
+<div class="card">
+    <h3>Create New User</h3>
+    <form method="POST">
+        <input type="hidden" name="add" value="true">
+        <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" name="name" required>
+        </div>
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" name="username" required>
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password" required>
+        </div>
+        <div class="form-group">
+            <label>Role</label>
+            <select name="role" required id="role-select"
+                style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;">
+                <option value="panel">Panel</option>
+                <option value="admin">Admin</option>
+            </select>
+        </div>
+        <div class="form-group" id="program-select-group">
+            <label>Assign to Program (for Panel)</label>
+            <select name="program_id" style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;">
+                <option value="" disabled selected>Select Program</option>
+                {% for program in programs %}
+                <option value="{{ program.id }}">{{ program.code }} - {{ program.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn">Create Account</button>
+    </form>
+</div>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='edit_form.css') }}">
+
+<div class="card">
+    <h3>Existing Users</h3>
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="text-align: left; border-bottom: 2px solid #eee;">
+                <th style="padding: 0.5rem;">Name</th>
+                <th style="padding: 0.5rem;">Username</th>
+                <th style="padding: 0.5rem;">Role</th>
+                <th style="padding: 0.5rem;">Program</th>
+                <th style="padding: 0.5rem;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 0.5rem;">{{ user.name }}</td>
+                <td style="padding: 0.5rem;">{{ user.username }}</td>
+                <td style="padding: 0.5rem;">{{ user.role }}</td>
+                <td style="padding: 0.5rem;">{{ user.program.code if user.program else 'N/A' }}</td>
+                <td style="padding: 0.5rem;">
+                    <button class="btn"
+                        style="background-color: #ffc107; color: #000; padding: 0.25rem 0.5rem; font-size: 0.8rem;"
+                        onclick="const el = document.getElementById('edit-user-{{ user.id }}'); el.style.display = (el.style.display === 'block') ? 'none' : 'block'">Edit</button>
+
+                    <form method="POST" style="display:inline;">
+                        <input type="hidden" name="delete" value="true">
+                        <input type="hidden" name="id" value="{{ user.id }}">
+                        <button type="submit" class="btn"
+                            style="background-color: #dc3545; padding: 0.25rem 0.5rem; font-size: 0.8rem;"
+                            onclick="return confirm('Delete user {{ user.username }}?')">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="5" style="padding: 0;">
+                    <div id="edit-user-{{ user.id }}" class="edit-form">
+                        <h4>Edit User: {{ user.username }}</h4>
+                        <form method="POST">
+                            <input type="hidden" name="edit" value="true">
+                            <input type="hidden" name="id" value="{{ user.id }}">
+                            <div class="form-group">
+                                <label>Name</label>
+                                <input type="text" name="name" value="{{ user.name if user.name else '' }}" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Username</label>
+                                <input type="text" name="username" value="{{ user.username }}" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Password (Leave blank to keep current)</label>
+                                <input type="password" name="password" placeholder="New Password">
+                            </div>
+                            <div class="form-group">
+                                <label>Role</label>
+                                <select name="role" required>
+                                    <option value="panel" {% if user.role=='panel' %}selected{% endif %}>Panel</option>
+                                    <option value="admin" {% if user.role=='admin' %}selected{% endif %}>Admin</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Program (for Panel)</label>
+                                <select name="program_id">
+                                    <option value="">None</option>
+                                    {% for program in programs %}
+                                    <option value="{{ program.id }}" {% if user.program_id==program.id %}selected{%
+                                        endif %}>{{ program.code }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <button type="submit" class="btn">Update User</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" style="padding: 0.5rem; color: #888;">No users found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script src="{{ url_for('static', filename='admin_users.js') }}"></script>
+{% endblock %}
+</file>
+
+<file path="website/templates/base.html">
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Exhibit Tabulation{% endblock %}</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=7">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="brand">
+            {% if current_user.is_authenticated %}
+            {% if current_user.role == 'admin' %}
+            <a href="/admin/dashboard"><img src="{{ url_for('static', filename='images/RC logo.png') }}"
+                    alt="RC Tabulation" class="brand-logo"></a>
+            {% else %}
+            <a href="/panel/dashboard"><img src="{{ url_for('static', filename='images/RC logo.png') }}"
+                    alt="RC Tabulation" class="brand-logo"></a>
+            {% endif %}
+            {% else %}
+            <a href="/"><img src="{{ url_for('static', filename='images/RC logo.png') }}" alt="RC Tabulation"
+                    class="brand-logo"></a>
+            {% endif %}
+        </div>
+
+        {% if current_user.is_authenticated %}
+        <span class="user-greeting">
+            Hello, {{ current_user.name if current_user.name else current_user.username }}!
+        </span>
+        {% endif %}
+
+        <div class="mobile-menu-icon">
+            <i class="fas fa-bars"></i>
+        </div>
+        <div class="nav-links">
+            {% if current_user.is_authenticated %}
+            {% if current_user.role == 'admin' %}
+            <a href="/admin/scoreboard">Scoreboard</a>
+            {% else %}
+            <a href="/panel/dashboard">My Panel</a>
+            {% endif %}
+            <a href="/logout" onclick="return confirm('Are you sure you want to logout?')">Logout</a>
+            {% else %}
+            <a href="/login">Login</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <img src="{{ url_for('static', filename='images/JPTABS.png') }}" alt="JPCS Logo" class="footer-logo">
+            <p>This tabulation system is powered by the Junior Philippine Computer Society - CSPC Chapter</p>
+        </div>
+    </footer>
+
+    <!-- Animation Script -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
+</file>
+
+<file path="website/templates/home.html">
+{% extends "base.html" %}
+{% block title %}About - JPCS{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+
+<div class="bento-container">
+
+    <!-- Hero / Title -->
+    <div class="bento-card span-4 hero-card">
+        <h5 class="text-uppercase" style="letter-spacing: 2px; opacity: 0.8;">9th Bicol ICT Research Colloquium
+            Tabulation System</h5>
+        <h1 class="display-4 fw-bold mb-3">Precision. Efficiency. Transparency.</h1>
+        <p class="lead" style="max-width: 600px; opacity: 0.9;">
+            Steamlining the evaluation process for academic research presentations and exhibits.
+        </p>
+    </div>
+
+    <!-- Mission -->
+    <div class="bento-card span-2 row-2 mission-card">
+        <span class="badge bg-danger mb-3 align-self-start">THE MISSION</span>
+        <h2 class="bento-title text-gradient">Eliminating Error</h2>
+        <p class="text-muted">
+            Designed to facilitate fair and accurate assessment of research projects. From manuscript screening to
+            oral
+            defense, we ensure every score is accounted for and every ranking is mathematically verified.
+        </p>
+        <div class="d-flex gap-4 mt-auto">
+            <div>
+                <h3 class="fw-bold mb-0">100%</h3>
+                <small class="text-muted">Accuracy</small>
+            </div>
+            <div>
+                <h3 class="fw-bold mb-0">Live</h3>
+                <small class="text-muted">Results</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Group Image -->
+    <div class="bento-card span-2 row-2 image-card">
+        <img src="{{ url_for('static', filename='images/JPCS2024_Group.png') }}" alt="JPCS Team">
+    </div>
+
+    <!-- Feature 1 -->
+    <div class="bento-card span-1 feature-card">
+        <i class="fas fa-clipboard-list bento-icon"></i>
+        <h5 class="bento-title">Multi-Criteria</h5>
+        <p class="small text-muted mb-0">Weighted scoring for exhibits & defense.</p>
+    </div>
+
+    <!-- Feature 2 -->
+    <div class="bento-card span-1 feature-card">
+        <i class="fas fa-chart-line bento-icon"></i>
+        <h5 class="bento-title">Auto-Ranking</h5>
+        <p class="small text-muted mb-0">Instant merit-based calculation.</p>
+    </div>
+
+    <!-- Feature 3 -->
+    <div class="bento-card span-1 feature-card">
+        <i class="fas fa-file-pdf bento-icon"></i>
+        <h5 class="bento-title">Official Reports</h5>
+        <p class="small text-muted mb-0">Generated evaluation sheets & results.</p>
+    </div>
+
+    <!-- Feature 4 / Login CTA -->
+    <div class="bento-card span-1 stats-card" style="cursor: pointer;" onclick="window.location.href='/login'">
+        <i class="fas fa-sign-in-alt mb-3" style="font-size: 2rem;"></i>
+        <h4 class="fw-bold m-0">Login Now</h4>
+        <small style="opacity: 0.8;">Access the Dashboard</small>
+    </div>
+
+    <!-- Credits -->
+    <div class="bento-card span-4 credits-card">
+        <div class="d-flex align-items-center justify-content-between w-100 flex-wrap gap-3">
+            <div class="text-start">
+                <h5 class="mb-0 text-white">Powered by JPCS - CSPC Chapter</h5>
+                <small style="color: #adb5bd;">"Excellence in Technology, Leadership in Action."</small>
+            </div>
+            <div class="text-end">
+                <small style="color: #6c757d;">Lead Developer</small>
+                <div class="fw-bold text-white">Elmo Angelo Hermoso</div>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+</file>
+
+<file path="website/templates/login.html">
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="center-screen">
+    <div class="login-container card active">
+        <h2 style="text-align: center; margin-bottom: 2rem;">Login</h2>
+        <form method="POST">
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+                <label for="username"
+                    style="display: block; margin-bottom: 0.5rem; color: var(--primary-dark); font-weight: 500;">Username</label>
+                <input type="text" id="username" name="username" placeholder="Enter username" required
+                    style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 8px;">
+            </div>
+            <div class="form-group" style="margin-bottom: 2rem;">
+                <label for="password"
+                    style="display: block; margin-bottom: 0.5rem; color: var(--primary-dark); font-weight: 500;">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter password" required
+                    style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 8px;">
+            </div>
+            <div style="text-align: center;">
+                <button type="submit" class="btn" style="width: 100%; max-width: 200px;">Login</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+</file>
+
+<file path="website/templates/panel/dashboard.html">
+{% extends "base.html" %}
+
+{% block title %}Panel Dashboard{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Panel Dashboard</h2>
+    <p>Program: <strong>{{ current_user.program.code }} - {{ current_user.program.name }}</strong></p>
+
+    <!-- Search Bar -->
+    <div style="margin: 1rem 0;">
+        <input type="text" id="team-search" placeholder="Search teams..."
+            style="width: 100%; max-width: 400px; padding: 0.75rem; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; outline: none;">
+    </div>
+
+    <p>Select a team to score:</p>
+
+    <div class="team-list" id="team-list"
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1rem;">
+        {% for item in scored_teams %}
+        <a href="/panel/score/{{ item.team.id }}" class="card team-card" data-team-name="{{ item.team.name|lower }}"
+            style="text-decoration: none; color: inherit; border-left: 5px solid {% if item.has_scored %}#28a745{% else %}var(--primary-color){% endif %}; transition: transform 0.2s; position: relative;">
+            <div style="font-weight: bold; font-size: 1.2rem;">{{ item.team.name }}</div>
+            <div style="color: #666; margin-top: 0.5rem;">
+                {% if item.has_scored %}
+                <span style="color: #28a745; font-weight: bold;">
+                    <i class="fas fa-check-circle"></i> Scored
+                </span>
+                {% else %}
+                Click to Score
+                {% endif %}
+            </div>
+        </a>
+        {% else %}
+        <p id="no-teams-message">No teams found in this program.</p>
+        {% endfor %}
+    </div>
+
+    <p id="no-results-message" style="display: none; color: #888; margin-top: 1rem;">No teams match your search.</p>
+</div>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='panel_dashboard.css') }}">
+<script src="{{ url_for('static', filename='panel_dashboard.js') }}"></script>
+{% endblock %}
+</file>
+
+<file path="website/templates/panel/scoring_sheet.html">
+{% extends "base.html" %}
+
+{% block title %}Score Team: {{ team.name }}{% endblock %}
+
+{% block content %}
+<h1>Scoring: {{ team.name }}</h1>
+<form method="POST">
+    {% for category in categories %}
+    <div class="card">
+        <h3>{{ category.name }}</h3>
+        {% for criterion in category.criteria %}
+        <div class="criterion-row" style="margin-bottom: 2rem;">
+            <div style="margin-bottom: 0.8rem; display: flex; justify-content: space-between; align-items: center;">
+                <label style="font-weight: 600; font-size: 1.1rem; color: var(--primary-dark);">{{ criterion.name
+                    }}</label>
+                <span
+                    style="font-size: 0.9rem; color: #888; background: rgba(255,255,255,0.5); padding: 2px 8px; border-radius: 12px;">Max:
+                    {{ criterion.max_score }}</span>
+            </div>
+
+            <div class="range-container" style="display: flex; align-items: center; gap: 1.5rem;">
+                <input type="range" id="range_{{ criterion.id }}" name="score_{{ criterion.id }}" min="0"
+                    max="{{ criterion.max_score }}" value="{{ existing_scores.get(criterion.id, 0) }}"
+                    class="score-slider"
+                    oninput="document.getElementById('output_{{ criterion.id }}').innerText = this.value">
+
+                <div class="score-display"
+                    style="background: var(--primary-color); color: white; padding: 0.5rem 1rem; border-radius: 8px; min-width: 60px; text-align: center; font-weight: bold; font-size: 1.2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                    <span id="output_{{ criterion.id }}">{{ existing_scores.get(criterion.id, 0) }}</span>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endfor %}
+
+    <div style="text-align: center; margin-bottom: 2rem;">
+        <button type="submit" class="btn" style="padding: 1rem 3rem; font-size: 1.2rem;">Submit Scores</button>
+        <a href="/panel/dashboard" class="btn" style="background-color: #666; margin-left: 1rem;">Cancel</a>
+    </div>
+</form>
+
+<div id="offline-alert" class="alert alert-error" style="display: none;">
+    <i class="fas fa-wifi-slash"></i> You are offline. Scores are saved locally.
+</div>
+<div id="restored-alert" class="alert alert-success" style="display: none;">
+    <i class="fas fa-save"></i> Restored unsaved scores from local storage.
+</div>
+
+<script>
+    const teamId = "{{ team.id }}";
+    const panelId = "{{ current_user.id }}";
+</script>
+<script src="{{ url_for('static', filename='panel_scoring.js') }}"></script>
+{% endblock %}
+</file>
+
+<file path="website/views.py">
+from flask import Blueprint, render_template
+
+views = Blueprint('views', __name__)
+
+@views.route('/')
+def home():
+    return render_template("home.html")
+</file>
+
+<file path=".gitignore">
+venv/
+__pycache__/
+.env
+.vscode/
+instance/
+</file>
+
+<file path="main.py">
+from website import create_app
+
+app = create_app()
+
+if __name__ == "__main__":
+    import socket
+    try:
+        # Create a dummy socket to connect to an external IP (doesn't actually connect) to get the local IP used for routing
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.connect(("8.8.8.8", 80))
+        local_ip = s.getsockname()[0]
+        s.close()
+    except Exception:
+        local_ip = "127.0.0.1"
+        
+    print(f"Server is running on: http://{local_ip}:5000")
+    app.run(debug=True, host='0.0.0.0')
+</file>
+
+</files>

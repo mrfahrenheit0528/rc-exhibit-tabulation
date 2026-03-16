@@ -254,33 +254,20 @@ def manage_users():
 @login_required
 @admin_required
 def scoreboard():
-    from .models import Team, Score, Program
-    teams = Team.query.all()
+    from .models import Team, Program, Category
     programs = Program.query.order_by(Program.code).all()
-    team_scores = []
+    categories = Category.query.all()
     
-    for team in teams:
-        total = 0
-        scores = Score.query.filter_by(team_id=team.id).all()
-        for s in scores:
-            total += s.score_value
-        team_scores.append({
-            'name': team.name,
-            'program': team.program.code,
-            'total_score': total
-        })
-    
-    # Sort by total score descending
-    team_scores.sort(key=lambda x: x['total_score'], reverse=True)
-    
-    return render_template("admin/scoreboard.html", team_scores=team_scores, programs=programs)
+    # We pass the categories to the template to build the tabs. 
+    # The frontend will fetch the actual data immediately via API to populate all tables.
+    return render_template("admin/scoreboard.html", programs=programs, categories=categories)
 
 @admin.route('/admin/api/scoreboard')
 @login_required
 @admin_required
 def api_scoreboard():
     from flask import jsonify
-    from .models import Team, Score
+    from .models import Team, Score, Category
     
     program_id = request.args.get('program_id')
     
@@ -289,27 +276,53 @@ def api_scoreboard():
     else:
         teams = Team.query.all()
 
-    team_scores = []
-    
+    categories = Category.query.all()
+
+    team_data = []
     for team in teams:
         total = 0
+        # Use string keys for JSON serialization
+        cat_scores = {str(c.id): 0 for c in categories} 
+        
         scores = Score.query.filter_by(team_id=team.id).all()
         for s in scores:
             total += s.score_value
-        team_scores.append({
+            cat_id_str = str(s.criterion.category_id)
+            if cat_id_str in cat_scores:
+                cat_scores[cat_id_str] += s.score_value
+                
+        team_data.append({
             'name': team.name,
             'program': team.program.code,
-            'total_score': total
+            'total_score': total,
+            'cat_scores': cat_scores
         })
     
-    # Sort by total score descending
-    team_scores.sort(key=lambda x: x['total_score'], reverse=True)
-    
-    # Add rank
-    for i, team in enumerate(team_scores):
+    # Sort Overall Rankings
+    overall_ranking = sorted(team_data, key=lambda x: x['total_score'], reverse=True)
+    for i, team in enumerate(overall_ranking):
         team['rank'] = i + 1
         
-    return jsonify(team_scores)
+    # Sort Category Rankings
+    category_rankings = {}
+    for cat in categories:
+        cat_id_str = str(cat.id)
+        sorted_cat = sorted(team_data, key=lambda x: x['cat_scores'][cat_id_str], reverse=True)
+        
+        cat_ranking = []
+        for i, team in enumerate(sorted_cat):
+            cat_ranking.append({
+                'rank': i + 1,
+                'name': team['name'],
+                'program': team['program'],
+                'score': team['cat_scores'][cat_id_str]
+            })
+        category_rankings[cat_id_str] = cat_ranking
+        
+    return jsonify({
+        'overall': overall_ranking,
+        'categories': category_rankings
+    })
 
 def get_local_ip():
     import socket

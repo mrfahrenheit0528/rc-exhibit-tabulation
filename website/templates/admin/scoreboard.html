@@ -11,10 +11,8 @@
         </div>
     </div>
 
-    <!-- Filter Dropdown -->
     <div>
-        <select id="program-filter"
-            style="padding: 0.5rem; border-radius: 8px; border: 1px solid #ddd; font-size: 1rem; outline: none;">
+        <select id="program-filter" style="padding: 0.5rem; border-radius: 8px; border: 1px solid #ddd; font-size: 1rem; outline: none;">
             <option value="all">All Programs</option>
             {% for program in programs %}
             <option value="{{ program.id }}">{{ program.code }}</option>
@@ -23,35 +21,65 @@
     </div>
 </div>
 
+<div class="tabs" style="margin-bottom: 1rem; display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.5rem;">
+    <button class="tab-btn btn active-tab" onclick="switchTab('overall', this)" style="background-color: var(--primary-color);">Overall</button>
+    {% for cat in categories %}
+    <button class="tab-btn btn" onclick="switchTab('cat-{{ cat.id }}', this)" style="background-color: #666;">{{ cat.name }}</button>
+    {% endfor %}
+</div>
+
 <div class="card">
-    <table style="width: 100%; border-collapse: collapse;">
-        <thead>
-            <tr style="text-align: left; border-bottom: 2px solid var(--primary-color);">
-                <th style="padding: 1rem; font-size: 1.2rem;">Rank</th>
-                <th style="padding: 1rem; font-size: 1.2rem;">Team</th>
-                <th style="padding: 1rem; font-size: 1.2rem;">Program</th>
-                <th style="padding: 1rem; font-size: 1.2rem;">Total Score</th>
-            </tr>
-        </thead>
-        <tbody id="scoreboard-body">
-            {% for team in team_scores %}
-            <tr class="fade-in-row"
-                style="border-bottom: 1px solid #eee; background-color: {% if loop.index == 1 %}#f3e5f5{% endif %};">
-                <td style="padding: 1rem; font-weight: bold; font-size: 1.2rem; color: var(--primary-color);">{{
-                    loop.index }}</td>
-                <td style="padding: 1rem; font-weight: bold;">{{ team.name }}</td>
-                <td style="padding: 1rem;">{{ team.program }}</td>
-                <td style="padding: 1rem; font-weight: bold; font-size: 1.2rem;">{{ team.total_score }}</td>
-            </tr>
-            {% else %}
-            <tr id="no-scores-row">
-                <td colspan="4" style="padding: 2rem; text-align: center;">No scores calculated yet.</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+    <div id="tab-overall" class="tab-content">
+        <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Overall Rankings</h3>
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="text-align: left; border-bottom: 2px solid var(--primary-color);">
+                    <th style="padding: 1rem; font-size: 1.2rem;">Rank</th>
+                    <th style="padding: 1rem; font-size: 1.2rem;">Team</th>
+                    <th style="padding: 1rem; font-size: 1.2rem;">Program</th>
+                    <th style="padding: 1rem; font-size: 1.2rem;">Total Score</th>
+                </tr>
+            </thead>
+            <tbody id="scoreboard-body">
+                <tr><td colspan="4" style="text-align: center; padding: 2rem;">Loading scores...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    {% for cat in categories %}
+    <div id="tab-cat-{{ cat.id }}" class="tab-content" style="display: none;">
+        <h3 style="color: var(--primary-color); margin-bottom: 1rem;">{{ cat.name }} Rankings</h3>
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="text-align: left; border-bottom: 2px solid var(--primary-color);">
+                    <th style="padding: 1rem; font-size: 1.2rem;">Rank</th>
+                    <th style="padding: 1rem; font-size: 1.2rem;">Team</th>
+                    <th style="padding: 1rem; font-size: 1.2rem;">Program</th>
+                    <th style="padding: 1rem; font-size: 1.2rem;">Category Score</th>
+                </tr>
+            </thead>
+            <tbody id="cat-body-{{ cat.id }}">
+                <tr><td colspan="4" style="text-align: center; padding: 2rem;">Loading scores...</td></tr>
+            </tbody>
+        </table>
+    </div>
+    {% endfor %}
 </div>
 
 <link rel="stylesheet" href="{{ url_for('static', filename='admin_scoreboard.css') }}">
 <script src="{{ url_for('static', filename='admin_scoreboard.js') }}"></script>
+<script>
+    // Tab switching logic
+    function switchTab(tabId, btn) {
+        document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+        document.querySelectorAll('.tab-btn').forEach(el => {
+            el.style.backgroundColor = '#666';
+            el.classList.remove('active-tab');
+        });
+        
+        document.getElementById('tab-' + tabId).style.display = 'block';
+        btn.style.backgroundColor = 'var(--primary-color)';
+        btn.classList.add('active-tab');
+    }
+</script>
 {% endblock %}
