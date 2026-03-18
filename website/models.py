@@ -24,6 +24,7 @@ class Program(db.Model):
 
 class Team(db.Model):
     id = db.Column(db.Integer, primary_key=True)
+    order = db.Column(db.Integer, default=0) # NEW: Presentation order number
     name = db.Column(db.String(150), nullable=False)
     program_id = db.Column(db.Integer, db.ForeignKey('program.id'), nullable=False)
     
